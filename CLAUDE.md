@@ -2,13 +2,13 @@
 
 The web portal for the My Van Buddy Android app. Admins, transport managers and van owners use it to register organisations, vans, drivers and passengers.
 
-The app is a sibling project at `../poc_realtime_map` (GitHub `khjaya1/my-van-buddy_app`). Both use the Firebase project `pocrealtimemapupdate` (Auth and Realtime Database, free plan, no Cloud Functions).
+The app is a sibling project at `../my_van_buddy_app` (GitHub `khjaya1/my-van-buddy_app`). Both use the Firebase project `pocrealtimemapupdate` (Auth and Realtime Database, free plan, no Cloud Functions).
 
 The data contract the portal must follow:
 
-@../poc_realtime_map/docs/DATA_MODEL.md
+@../my_van_buddy_app/docs/DATA_MODEL.md
 
-**At the start of every session, read [docs/PLAN.md](docs/PLAN.md) and `../poc_realtime_map/docs/PLAN.md`. Update this project's plan when you finish a task.**
+**At the start of every session, read [docs/PLAN.md](docs/PLAN.md) and `../my_van_buddy_app/docs/PLAN.md`. Update this project's plan when you finish a task.**
 
 ## Stack
 

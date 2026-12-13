@@ -1,5 +1,5 @@
 {
   "permissions": {
-    "additionalDirectories": ["../poc_realtime_map"]
+    "additionalDirectories": ["../my_van_buddy_app"]
   }
 }
