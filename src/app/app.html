@@ -1,4 +1,12 @@
-<mat-toolbar>{{ title }}</mat-toolbar>
+<mat-toolbar>
+  <span>{{ title }}</span>
+  @if (state().status === 'signedIn') {
+    <button matButton class="sign-out" type="button" (click)="signOut()">Sign out</button>
+  }
+</mat-toolbar>
 <main>
+  @if (state().status === 'loading') {
+    <p>Loading…</p>
+  }
   <router-outlet />
 </main>

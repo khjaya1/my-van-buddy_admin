@@ -1,13 +1,36 @@
-import { Component } from '@angular/core';
+import { Component, effect, inject } from '@angular/core';
+import { MatButton } from '@angular/material/button';
 import { MatToolbar } from '@angular/material/toolbar';
-import { RouterOutlet } from '@angular/router';
+import { Router, RouterOutlet } from '@angular/router';
+import { AuthService } from './features/auth/auth.service';
 
 @Component({
-  imports: [MatToolbar, RouterOutlet],
+  imports: [MatButton, MatToolbar, RouterOutlet],
   selector: 'app-root',
   styleUrl: './app.scss',
   templateUrl: './app.html',
 })
 export class App {
+  private readonly auth = inject(AuthService);
+  private readonly router = inject(Router);
+
   protected readonly title = 'My Van Buddy Admin';
+  protected readonly state = this.auth.state;
+
+  constructor() {
+    let wasSignedIn = false;
+    // Leave protected pages when signed out, including when an account is disabled
+    effect(() => {
+      const status = this.state().status;
+      if (status === 'signedIn') wasSignedIn = true;
+      if (status === 'signedOut' && wasSignedIn) {
+        wasSignedIn = false;
+        void this.router.navigateByUrl('/login');
+      }
+    });
+  }
+
+  protected signOut(): Promise<void> {
+    return this.auth.signOut();
+  }
 }
