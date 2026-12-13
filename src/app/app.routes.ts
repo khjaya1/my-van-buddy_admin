@@ -1,6 +1,8 @@
 import { Routes } from '@angular/router';
 import { authGuard } from './features/auth/auth.guard';
 
+const adminOnly = { canActivate: [authGuard], data: { adminOnly: true } };
+
 export const routes: Routes = [
   {
     path: '',
@@ -16,6 +18,21 @@ export const routes: Routes = [
     path: 'change-password',
     canActivate: [authGuard],
     loadComponent: () => import('./features/auth/change-password').then((m) => m.ChangePassword),
+  },
+  {
+    path: 'vans',
+    ...adminOnly,
+    loadComponent: () => import('./features/vans/van-list').then((m) => m.VanList),
+  },
+  {
+    path: 'vans/:vanId',
+    ...adminOnly,
+    loadComponent: () => import('./features/vans/van-detail').then((m) => m.VanDetail),
+  },
+  {
+    path: 'organisations',
+    ...adminOnly,
+    loadComponent: () => import('./features/orgs/org-list').then((m) => m.OrgList),
   },
   { path: '**', redirectTo: '' },
 ];

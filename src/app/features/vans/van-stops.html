@@ -1,0 +1,72 @@
+<h2>Stops</h2>
+<p>
+  Click the map to place a school, an office or the start point. Home stops come from the
+  passengers.
+</p>
+<app-map-picker [pins]="pins()" (picked)="point.set($event)" />
+
+<form class="stack" [formGroup]="form" (ngSubmit)="save()">
+  <mat-form-field>
+    <mat-label>Type</mat-label>
+    <mat-select formControlName="type">
+      <mat-option value="school">School</mat-option>
+      <mat-option value="office">Office</mat-option>
+      @if (!editing()) {
+        <mat-option value="start">Start point (driver's home)</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+  @if (form.controls.type.value !== 'start') {
+    <mat-form-field>
+      <mat-label>Name</mat-label>
+      <input matInput formControlName="label" autocomplete="off" />
+    </mat-form-field>
+  }
+  @if (error(); as message) {
+    <p class="error" role="alert">{{ message }}</p>
+  }
+  <button matButton="filled" type="submit">{{ editing() ? 'Save stop' : 'Add to van' }}</button>
+  @if (editing() || point()) {
+    <button matButton type="button" (click)="cancel()">Cancel</button>
+  }
+</form>
+
+@if (van().destinations.length) {
+  @for (group of trips(); track group.trip) {
+    <h3>{{ group.title }}</h3>
+    <table [attr.data-trip]="group.trip">
+      @for (stop of group.list; track stop.id; let first = $first, last = $last) {
+        <tr>
+          <td>{{ $index + 1 }}</td>
+          <td>{{ stop.label }} ({{ stop.kind }})</td>
+          <td>
+            <button
+              matButton
+              type="button"
+              [disabled]="first"
+              [attr.aria-label]="'Move ' + stop.label + ' up'"
+              (click)="move(group.trip, stop.id, -1)"
+            >
+              ↑
+            </button>
+            <button
+              matButton
+              type="button"
+              [disabled]="last"
+              [attr.aria-label]="'Move ' + stop.label + ' down'"
+              (click)="move(group.trip, stop.id, 1)"
+            >
+              ↓
+            </button>
+            @if (group.trip === 'morning') {
+              <button matButton type="button" (click)="edit(stop)">Edit</button>
+              <button matButton type="button" (click)="remove(stop)">Remove</button>
+            }
+          </td>
+        </tr>
+      }
+    </table>
+  }
+} @else {
+  <p>No schools or offices yet.</p>
+}

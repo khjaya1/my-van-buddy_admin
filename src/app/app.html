@@ -1,5 +1,9 @@
 <mat-toolbar>
   <span>{{ title }}</span>
+  @if (isAdmin()) {
+    <a matButton routerLink="/vans">Vans</a>
+    <a matButton routerLink="/organisations">Organisations</a>
+  }
   @if (state().status === 'signedIn') {
     <button matButton class="sign-out" type="button" (click)="signOut()">Sign out</button>
   }

@@ -1,11 +1,11 @@
-import { Component, effect, inject } from '@angular/core';
+import { Component, computed, effect, inject } from '@angular/core';
 import { MatButton } from '@angular/material/button';
 import { MatToolbar } from '@angular/material/toolbar';
-import { Router, RouterOutlet } from '@angular/router';
+import { Router, RouterLink, RouterOutlet } from '@angular/router';
 import { AuthService } from './features/auth/auth.service';
 
 @Component({
-  imports: [MatButton, MatToolbar, RouterOutlet],
+  imports: [MatButton, MatToolbar, RouterLink, RouterOutlet],
   selector: 'app-root',
   styleUrl: './app.scss',
   templateUrl: './app.html',
@@ -16,6 +16,10 @@ export class App {
 
   protected readonly title = 'My Van Buddy Admin';
   protected readonly state = this.auth.state;
+  protected readonly isAdmin = computed(() => {
+    const state = this.state();
+    return state.status === 'signedIn' && state.profile.role === 'admin';
+  });
 
   constructor() {
     let wasSignedIn = false;

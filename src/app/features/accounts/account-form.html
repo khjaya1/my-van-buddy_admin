@@ -1,0 +1,20 @@
+<form class="stack" [formGroup]="form" (ngSubmit)="submit()">
+  <h2>Add {{ role() }}</h2>
+  <mat-form-field>
+    <mat-label>Name</mat-label>
+    <input matInput formControlName="name" autocomplete="off" />
+    <mat-error>Enter a name</mat-error>
+  </mat-form-field>
+  <mat-form-field>
+    <mat-label>Phone number</mat-label>
+    <input matInput type="tel" formControlName="phone" autocomplete="off" />
+    <mat-error>Enter a valid phone number</mat-error>
+  </mat-form-field>
+  @if (askDrives()) {
+    <mat-checkbox formControlName="drives">Owner drives this van</mat-checkbox>
+  }
+  @if (error(); as message) {
+    <p class="error" role="alert">{{ message }}</p>
+  }
+  <button matButton="filled" type="submit" [disabled]="busy()">Create account</button>
+</form>

@@ -1,0 +1,74 @@
+<h1>Vans</h1>
+
+@if (failed()) {
+  <p class="error" role="alert">Could not load the vans.</p>
+} @else if (rows(); as list) {
+  <table>
+    <tr>
+      <th>Plate</th>
+      <th>Name</th>
+      <th>Belongs to</th>
+      <th>Driver</th>
+      <th>Seats</th>
+    </tr>
+    @for (van of list; track van.id) {
+      <tr>
+        <td>
+          <a [routerLink]="['/vans', van.id]">{{ van.plate || 'No plate' }}</a>
+        </td>
+        <td>{{ van.name }}</td>
+        <td>{{ van.belongsTo }}</td>
+        <td>{{ van.driver }}</td>
+        <td>{{ van.seats }}</td>
+      </tr>
+    } @empty {
+      <tr>
+        <td colspan="5">No vans yet.</td>
+      </tr>
+    }
+  </table>
+} @else {
+  <p>Loading…</p>
+}
+
+<form class="stack" [formGroup]="form" #directive="ngForm" (ngSubmit)="submit(directive)">
+  <h2>Add van</h2>
+  <mat-form-field>
+    <mat-label>Plate number</mat-label>
+    <input matInput formControlName="plate" autocomplete="off" />
+    <mat-error>Enter a plate number</mat-error>
+  </mat-form-field>
+  <mat-form-field>
+    <mat-label>Name (optional)</mat-label>
+    <input matInput formControlName="name" autocomplete="off" />
+  </mat-form-field>
+  <mat-radio-group
+    formControlName="belongsTo"
+    aria-label="Belongs to"
+    (change)="belongsToChanged($event.value)"
+  >
+    <mat-radio-button value="owner">Single owner</mat-radio-button>
+    <mat-radio-button value="org">An organisation</mat-radio-button>
+  </mat-radio-group>
+  @if (form.controls.belongsTo.value === 'owner') {
+    <mat-form-field>
+      <mat-label>Owner's name</mat-label>
+      <input matInput formControlName="ownerName" autocomplete="off" />
+      <mat-error>Enter the owner's name</mat-error>
+    </mat-form-field>
+  } @else {
+    <mat-form-field>
+      <mat-label>Organisation</mat-label>
+      <mat-select formControlName="orgId">
+        @for (org of companies(); track org.id) {
+          <mat-option [value]="org.id">{{ org.name }}</mat-option>
+        }
+      </mat-select>
+      <mat-error>Choose an organisation</mat-error>
+    </mat-form-field>
+  }
+  @if (error(); as message) {
+    <p class="error" role="alert">{{ message }}</p>
+  }
+  <button matButton="filled" type="submit">Add van</button>
+</form>

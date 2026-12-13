@@ -1,0 +1,85 @@
+<a routerLink="/vans">← All vans</a>
+
+@if (failed()) {
+  <p class="error" role="alert">Could not load this van.</p>
+} @else if (loading()) {
+  <p>Loading…</p>
+} @else if (van(); as current) {
+  <h1>{{ current.plate }}</h1>
+  <p>Belongs to: {{ org()?.type === 'independent' ? 'Single owner' : (org()?.name ?? '—') }}</p>
+  @if (owner(); as person) {
+    <p>Owner: {{ person.name }}, {{ person.phone }}</p>
+  }
+  <p>
+    Driver:
+    @if (driver(); as person) {
+      {{ person.name }}, {{ person.phone }}
+    } @else {
+      none yet
+    }
+  </p>
+
+  @if (seats(); as text) {
+    <p>{{ text }}</p>
+  }
+
+  @if (created(); as account) {
+    <p class="notice" role="status">
+      Account created for {{ account.name }}. Phone {{ account.phone }}, temporary password
+      <strong>{{ account.password }}</strong>. Note it now: it is not shown again.
+    </p>
+  }
+
+  <form class="stack" [formGroup]="form" (ngSubmit)="save()">
+    <h2>Van details</h2>
+    <mat-form-field>
+      <mat-label>Plate number</mat-label>
+      <input matInput formControlName="plate" autocomplete="off" />
+      <mat-error>Enter a plate number</mat-error>
+    </mat-form-field>
+    <mat-form-field>
+      <mat-label>Name</mat-label>
+      <input matInput formControlName="name" autocomplete="off" />
+    </mat-form-field>
+    <mat-form-field>
+      <mat-label>Maximum passengers</mat-label>
+      <input matInput type="number" min="1" max="100" formControlName="maxPassengers" />
+      <mat-error>Enter a whole number from 1 to 100</mat-error>
+    </mat-form-field>
+    @if (message(); as text) {
+      <p role="status">{{ text }}</p>
+    }
+    <button matButton="filled" type="submit">Save</button>
+  </form>
+
+  <!--
+    Hidden, not removed: the database lists a new account before the save has
+    finished, and a removed form could not report the password or an error.
+  -->
+  @if (current.orgId; as orgId) {
+    @if (org()?.type === 'independent') {
+      <div [hidden]="!!owner()">
+        <app-account-form
+          role="owner"
+          [orgId]="orgId"
+          [vanId]="current.id"
+          [defaultName]="org()?.name ?? ''"
+          [askDrives]="!current.driverUid"
+          (created)="created.set($event)"
+        />
+      </div>
+    }
+    <div [hidden]="!!current.driverUid">
+      <app-account-form
+        role="driver"
+        [orgId]="orgId"
+        [vanId]="current.id"
+        (created)="created.set($event)"
+      />
+    </div>
+  }
+
+  <app-van-stops [van]="current" />
+} @else {
+  <p>This van does not exist.</p>
+}

@@ -1,0 +1,37 @@
+<h1>Organisations</h1>
+<p>For operators with several vans. Single van owners do not need one.</p>
+
+@if (orgs() === null) {
+  <p class="error" role="alert">Could not load organisations.</p>
+} @else if (orgs(); as list) {
+  <table>
+    @for (org of list; track org.id) {
+      <tr>
+        <td>{{ org.name }}</td>
+        <td><button matButton type="button" (click)="edit(org)">Rename</button></td>
+      </tr>
+    } @empty {
+      <tr>
+        <td>No organisations yet.</td>
+      </tr>
+    }
+  </table>
+} @else {
+  <p>Loading…</p>
+}
+
+<form class="stack" [formGroup]="form" #directive="ngForm" (ngSubmit)="submit(directive)">
+  <h2>{{ editing() ? 'Rename organisation' : 'Add organisation' }}</h2>
+  <mat-form-field>
+    <mat-label>Name</mat-label>
+    <input matInput formControlName="name" autocomplete="off" />
+    <mat-error>Enter a name</mat-error>
+  </mat-form-field>
+  @if (error(); as message) {
+    <p class="error" role="alert">{{ message }}</p>
+  }
+  <button matButton="filled" type="submit">Save</button>
+  @if (editing()) {
+    <button matButton type="button" (click)="cancel(directive)">Cancel</button>
+  }
+</form>
