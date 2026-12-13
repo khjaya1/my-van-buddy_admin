@@ -1,0 +1,5 @@
+{
+  "permissions": {
+    "additionalDirectories": ["../poc_realtime_map"]
+  }
+}
