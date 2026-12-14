@@ -6,6 +6,7 @@ Last updated: 2026-12-14
 
 - The Passengers section on a van's page works: adding two children to one parent was tried against the live database.
 - Adult passengers ("An adult (own account)" on the form) are built and tried (35 tests pass, build clean).
+- Drivers and owners can now add passengers in the app too (no portal or rules change). Editing and removing are still done here.
 - Start with `npm start`, then open http://localhost:4200.
 - Full status, next steps and open payment questions are in `../my_van_buddy_app/docs/PLAN.md`.
 
