@@ -1,6 +1,13 @@
 # My Van Buddy admin portal: plan and status
 
-Last updated: 2026-12-13
+Last updated: 2026-12-14
+
+## Where we stopped (2026-12-14)
+
+- The Passengers section on a van's page works: adding two children to one parent was tried against the live database.
+- Adult passengers ("An adult (own account)" on the form) are built and tried (35 tests pass, build clean).
+- Start with `npm start`, then open http://localhost:4200.
+- Full status, next steps and open payment questions are in `../my_van_buddy_app/docs/PLAN.md`.
 
 ## Done
 
@@ -12,9 +19,9 @@ Last updated: 2026-12-13
 
 ## Next
 
-**Start here:** passengers. The data layout is ready in the app project but its rules are not published. The story and build order are in `../my_van_buddy_app/docs/PLAN.md`. Show the plan and wait for approval before changing code.
+**Start here:** try the Passengers section on a van.
 
-1. Passengers (admin): choose the van, find or create the parent's account by phone number, link it in `access/{uid}/{vanId}`, add each child with home pin, school or office, pickup order, and morning, afternoon or both. Show seats per trip and block a full one.
+1. Passengers (admin): built and tried. Then adult passengers: the form asks whether a child or an adult is riding, and the list shows "Self" for an adult. See the app plan's story "adults who ride for themselves".
 2. Organisation managers: accounts, and portal views limited to their organisation's vans, including registering passengers. They can only read by `orgId` query.
 3. Payments: fees, record a payment, show who is overdue or held. The hold itself is enforced by the database rules.
 4. Replace or disable a driver.

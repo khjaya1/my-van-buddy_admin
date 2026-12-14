@@ -47,7 +47,7 @@ export class AccountsService {
   }
 
   /** On a second Firebase app, so that the admin stays signed in. */
-  private async createSignIn(phone: string, password: string): Promise<string> {
+  async createSignIn(phone: string, password: string): Promise<string> {
     this.secondAuth ??= initializeAuth(initializeApp(firebaseConfig, 'accounts'), {
       persistence: inMemoryPersistence,
     });

@@ -1,0 +1,119 @@
+<h2>Passengers</h2>
+
+@if (failed()) {
+  <p class="error" role="alert">Could not load the passengers.</p>
+} @else if (rows(); as list) {
+  @if (list.length) {
+    <table>
+      <tr>
+        <th>Pickup</th>
+        <th>Name</th>
+        <th>School or office</th>
+        <th>Trips</th>
+        <th>Account</th>
+        <th></th>
+      </tr>
+      @for (row of list; track row.rider.id; let first = $first, last = $last) {
+        <tr>
+          <td>{{ $index + 1 }}</td>
+          <td>{{ row.rider.name }}</td>
+          <td>{{ row.school }}</td>
+          <td>{{ row.trips }}</td>
+          <td>{{ row.account }}</td>
+          <td>
+            <button
+              matButton
+              type="button"
+              [disabled]="first"
+              [attr.aria-label]="'Pick up ' + row.rider.name + ' earlier'"
+              (click)="move(row.rider.id, -1)"
+            >
+              ↑
+            </button>
+            <button
+              matButton
+              type="button"
+              [disabled]="last"
+              [attr.aria-label]="'Pick up ' + row.rider.name + ' later'"
+              (click)="move(row.rider.id, 1)"
+            >
+              ↓
+            </button>
+            <button matButton type="button" (click)="edit(row.rider)">Edit</button>
+            @if (removing() === row.rider.id) {
+              <button matButton="filled" type="button" (click)="remove(row.rider)">
+                Confirm remove
+              </button>
+            } @else {
+              <button matButton type="button" (click)="removing.set(row.rider.id)">Remove</button>
+            }
+          </td>
+        </tr>
+      }
+    </table>
+  } @else {
+    <p>No passengers yet.</p>
+  }
+} @else {
+  <p>Loading…</p>
+}
+
+@if (created(); as account) {
+  <p class="notice" role="status">
+    Account created. Phone {{ account.phone }}, temporary password
+    <strong>{{ account.password }}</strong>. Note it now: it is not shown again.
+  </p>
+}
+
+@if (van().destinations.length) {
+  <h3>{{ editing() ? 'Edit passenger' : 'Add passenger' }}</h3>
+  <p>Click the map to place the home.</p>
+  <app-map-picker [pins]="pins()" (picked)="point.set($event)" />
+  <form class="stack" [formGroup]="form" (ngSubmit)="save()">
+    @if (!editing()) {
+      <mat-radio-group formControlName="who" aria-label="Who is riding">
+        <mat-radio-button value="child">A child (parent's account)</mat-radio-button>
+        <mat-radio-button value="adult">An adult (own account)</mat-radio-button>
+      </mat-radio-group>
+      <mat-form-field>
+        <mat-label>{{ adult() ? "Passenger's phone number" : "Parent's phone number" }}</mat-label>
+        <input matInput type="tel" formControlName="phone" autocomplete="off" />
+      </mat-form-field>
+      @if (!adult()) {
+        <mat-form-field>
+          <mat-label>Parent's name (new numbers only)</mat-label>
+          <input matInput formControlName="parentName" autocomplete="off" />
+        </mat-form-field>
+      }
+    }
+    <mat-form-field>
+      <mat-label>Passenger's name</mat-label>
+      <input matInput formControlName="name" autocomplete="off" />
+    </mat-form-field>
+    <mat-form-field>
+      <mat-label>School or office</mat-label>
+      <mat-select formControlName="destinationId">
+        @for (stop of van().destinations; track stop.id) {
+          <mat-option [value]="stop.id">{{ stop.label }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+    <mat-form-field>
+      <mat-label>Home description (optional)</mat-label>
+      <input matInput formControlName="homeLabel" autocomplete="off" />
+    </mat-form-field>
+    <mat-checkbox formControlName="morning">Rides in the morning</mat-checkbox>
+    <mat-checkbox formControlName="afternoon">Rides in the afternoon</mat-checkbox>
+    @if (error(); as message) {
+      <p class="error" role="alert">{{ message }}</p>
+    }
+    <button matButton="filled" type="submit" [disabled]="busy()">
+      {{ editing() ? 'Save passenger' : 'Add passenger' }}
+    </button>
+    @if (editing()) {
+      <button matButton type="button" (click)="cancel()">Cancel</button>
+    }
+  </form>
+} @else {
+  <p>Add a school or office above before adding passengers.</p>
+}

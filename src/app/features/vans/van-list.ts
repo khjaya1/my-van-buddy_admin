@@ -16,7 +16,8 @@ import { RouterLink } from '@angular/router';
 import { catchError, of, switchMap } from 'rxjs';
 import { AccountsService } from '../accounts/accounts.service';
 import { OrgsService } from '../orgs/orgs.service';
-import { normalizePlate, plateTaken, seatsText } from './van';
+import { seatsText } from '../passengers/rider';
+import { normalizePlate, plateTaken } from './van';
 import { VansService } from './vans.service';
 
 @Component({
@@ -48,7 +49,7 @@ export class VanList {
 
   private readonly seats = toSignal(
     toObservable(computed(() => this.vans()?.map((van) => van.id) ?? [])).pipe(
-      switchMap((ids) => this.service.seatsTaken$(ids).pipe(catchError(() => of(null)))),
+      switchMap((ids) => this.service.ridersByVan$(ids).pipe(catchError(() => of(null)))),
     ),
   );
 
@@ -66,10 +67,10 @@ export class VanList {
 
     return vans.map((van) => {
       const org = orgs.find((entry) => entry.id === van.orgId);
-      const taken = this.seats()?.[van.id];
+      const riders = this.seats()?.[van.id];
       return {
         ...van,
-        seats: taken === undefined ? '…' : seatsText(taken, van.maxPassengers),
+        seats: riders ? seatsText(riders, van.maxPassengers) : '…',
         belongsTo: org?.type === 'independent' ? 'Single owner' : (org?.name ?? '—'),
         driver: accounts.find((entry) => entry.uid === van.driverUid)?.name ?? '—',
       };

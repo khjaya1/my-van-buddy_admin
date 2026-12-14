@@ -41,12 +41,6 @@ export function plateTaken(vans: Van[], plate: string, exceptId?: string): boole
   return vans.some((van) => van.id !== exceptId && key(van.plate) === key(plate));
 }
 
-export function seatsText(taken: number, max: number | null): string {
-  if (max === null) return `${taken} passengers, no limit set`;
-  const over = taken > max ? ', over the limit' : taken === max ? ', full' : '';
-  return `${taken} of ${max} seats taken${over}`;
-}
-
 /** Who a new van belongs to: an existing organisation, or a single owner. */
 export type VanOwner = { orgId: string } | { ownerName: string };
 

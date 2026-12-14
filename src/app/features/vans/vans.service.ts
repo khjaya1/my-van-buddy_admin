@@ -3,7 +3,7 @@ import { getDatabase, push, ref, update } from 'firebase/database';
 import { Observable, combineLatest, map, of } from 'rxjs';
 import { FIREBASE_APP } from '../../shared/firebase/firebase-app';
 import { databaseValue } from '../../shared/firebase/database-value';
-import { records, text } from '../../shared/firebase/records';
+import { Rider, parseRiders } from '../passengers/rider';
 import {
   Destination,
   DestinationDetails,
@@ -21,18 +21,15 @@ export class VansService {
 
   readonly vans$ = databaseValue(ref(this.database, 'vans')).pipe(map(parseVans));
 
-  /** The destination of each passenger registered on the van. */
-  passengers$(vanId: string): Observable<(string | null)[]> {
-    return databaseValue(ref(this.database, `passengers/${vanId}`)).pipe(
-      map((value) => records(value).map(([, record]) => text(record['destinationId']))),
-    );
+  riders$(vanId: string): Observable<Rider[]> {
+    return databaseValue(ref(this.database, `passengers/${vanId}`)).pipe(map(parseRiders));
   }
 
-  /** Seats taken, by van. The rules only allow reading one van at a time. */
-  seatsTaken$(vanIds: string[]): Observable<Record<string, number>> {
+  /** The rules only allow reading one van's riders at a time. */
+  ridersByVan$(vanIds: string[]): Observable<Record<string, Rider[]>> {
     if (!vanIds.length) return of({});
     return combineLatest(
-      vanIds.map((id) => this.passengers$(id).pipe(map((list) => [id, list.length] as const))),
+      vanIds.map((id) => this.riders$(id).pipe(map((list) => [id, list] as const))),
     ).pipe(map((entries) => Object.fromEntries(entries)));
   }
 

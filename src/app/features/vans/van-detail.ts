@@ -9,7 +9,9 @@ import { catchError, of, switchMap } from 'rxjs';
 import { AccountForm, CreatedAccount } from '../accounts/account-form';
 import { AccountsService } from '../accounts/accounts.service';
 import { OrgsService } from '../orgs/orgs.service';
-import { normalizePlate, plateTaken, seatsText } from './van';
+import { seatsText } from '../passengers/rider';
+import { VanRiders } from '../passengers/van-riders';
+import { normalizePlate, plateTaken } from './van';
 import { VanStops } from './van-stops';
 import { VansService } from './vans.service';
 
@@ -19,6 +21,7 @@ import { VansService } from './vans.service';
     RouterLink,
     AccountForm,
     VanStops,
+    VanRiders,
     MatButton,
     MatError,
     MatFormField,
@@ -54,13 +57,13 @@ export class VanDetail {
 
   private readonly passengers = toSignal(
     toObservable(this.vanId).pipe(
-      switchMap((id) => this.service.passengers$(id).pipe(catchError(() => of(null)))),
+      switchMap((id) => this.service.riders$(id).pipe(catchError(() => of(null)))),
     ),
   );
   protected readonly seats = computed(() => {
     const passengers = this.passengers();
     const van = this.van();
-    return passengers && van ? seatsText(passengers.length, van.maxPassengers) : null;
+    return passengers && van ? seatsText(passengers, van.maxPassengers) : null;
   });
 
   protected readonly form = new FormGroup({

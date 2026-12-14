@@ -4,6 +4,7 @@ import { BehaviorSubject, of } from 'rxjs';
 import { Account, NewAccount } from '../accounts/account';
 import { AccountsService } from '../accounts/accounts.service';
 import { OrgsService } from '../orgs/orgs.service';
+import { RidersService } from '../passengers/riders.service';
 import { VanDetail } from './van-detail';
 import { VansService } from './vans.service';
 
@@ -28,11 +29,12 @@ describe('VanDetail', () => {
     TestBed.configureTestingModule({
       providers: [
         provideRouter([]),
-        { provide: VansService, useValue: { vans$: of([van]), passengers$: () => of([]) } },
+        { provide: VansService, useValue: { vans$: of([van]), riders$: () => of([]) } },
         {
           provide: OrgsService,
           useValue: { orgs$: of([{ id: 'o', name: 'Sam', type: 'independent' }]) },
         },
+        { provide: RidersService, useValue: {} },
         { provide: AccountsService, useValue: { accounts$, create } },
       ],
     });
@@ -53,6 +55,6 @@ describe('VanDetail', () => {
       expect.objectContaining({ role: 'owner', phone: '+94771234567', drives: true }),
     );
     expect(page.querySelector('.notice')?.textContent).toContain('temp-password');
-    expect(page.textContent).toContain('0 of 12 seats taken');
+    expect(page.textContent).toContain('Morning 0 of 12, afternoon 0 of 12');
   });
 });

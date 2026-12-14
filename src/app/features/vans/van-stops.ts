@@ -34,7 +34,7 @@ export class VanStops {
   /** Undefined while loading, null when it could not be read. */
   private readonly passengers = toSignal(
     toObservable(computed(() => this.van().id)).pipe(
-      switchMap((id) => this.service.passengers$(id).pipe(catchError(() => of(null)))),
+      switchMap((id) => this.service.riders$(id).pipe(catchError(() => of(null)))),
     ),
   );
 
@@ -106,7 +106,7 @@ export class VanStops {
   protected remove(stop: Destination): Promise<void> {
     const passengers = this.passengers();
     if (!passengers) return this.fail('Passengers could not be checked. Try again.');
-    if (passengers.includes(stop.id)) {
+    if (passengers.some((rider) => rider.destinationId === stop.id)) {
       return this.fail(`Passengers travel to ${stop.label}, so it cannot be removed.`);
     }
     const { id: vanId, destinations } = this.van();

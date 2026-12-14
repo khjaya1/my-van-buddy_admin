@@ -1,4 +1,4 @@
-import { newVanWrites, normalizePlate, parseVans, plateTaken, seatsText } from './van';
+import { newVanWrites, normalizePlate, parseVans, plateTaken } from './van';
 
 describe('vans', () => {
   it('parses database values', () => {
@@ -15,13 +15,6 @@ describe('vans', () => {
       },
     ]);
     expect(parseVans(null)).toEqual([]);
-  });
-
-  it('describes the seats', () => {
-    expect(seatsText(3, 12)).toBe('3 of 12 seats taken');
-    expect(seatsText(12, 12)).toContain('full');
-    expect(seatsText(13, 12)).toContain('over the limit');
-    expect(seatsText(2, null)).toContain('no limit');
   });
 
   it('tidies and checks plates', () => {
