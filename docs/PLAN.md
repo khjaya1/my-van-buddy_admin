@@ -2,6 +2,11 @@
 
 Last updated: 2026-12-14
 
+## Pick up here: test the QA branch (2026-12-16)
+
+- `develop` is merged into `qa`, not tested. The checklist is at the top of `../my_van_buddy_app/docs/PLAN.md`.
+- Run with `git switch qa`, `git pull`, `npm install`, `npm run start:qa`.
+
 ## Google Maps (2026-12-16)
 
 - The portal moved from OpenStreetMap to Google Maps, with pins in the app's colours. The key is restricted to `http://localhost:4200/*`.
