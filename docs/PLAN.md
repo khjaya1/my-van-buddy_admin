@@ -2,6 +2,11 @@
 
 Last updated: 2026-12-14
 
+## Environments and branches (2026-12-16)
+
+- The portal now has dev, QA and production Firebase projects (see CLAUDE.md). Dev and QA hold a copy of the production accounts and data, and the current rules.
+- Branches are `develop`, `qa` and `master`. Work happens on `develop`.
+
 ## Where we stopped (2026-12-14)
 
 - The Passengers section on a van's page works: adding two children to one parent was tried against the live database.

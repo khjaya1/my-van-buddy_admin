@@ -29,8 +29,13 @@
                 "input": "public"
               }
             ],
-            "styles": ["node_modules/leaflet/dist/leaflet.css", "src/styles.scss"],
-            "allowedCommonJsDependencies": ["leaflet"]
+            "styles": [
+              "node_modules/leaflet/dist/leaflet.css",
+              "src/styles.scss"
+            ],
+            "allowedCommonJsDependencies": [
+              "leaflet"
+            ]
           },
           "configurations": {
             "production": {
@@ -51,7 +56,34 @@
             "development": {
               "optimization": false,
               "extractLicenses": false,
-              "sourceMap": true
+              "sourceMap": true,
+              "fileReplacements": [
+                {
+                  "replace": "src/app/shared/firebase/firebase-config.ts",
+                  "with": "src/app/shared/firebase/firebase-config.dev.ts"
+                }
+              ]
+            },
+            "qa": {
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "700kB",
+                  "maximumError": "1MB"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "4kB",
+                  "maximumError": "8kB"
+                }
+              ],
+              "outputHashing": "all",
+              "fileReplacements": [
+                {
+                  "replace": "src/app/shared/firebase/firebase-config.ts",
+                  "with": "src/app/shared/firebase/firebase-config.qa.ts"
+                }
+              ]
             }
           },
           "defaultConfiguration": "production"
@@ -64,6 +96,9 @@
             },
             "development": {
               "buildTarget": "my-van-buddy-admin:build:development"
+            },
+            "qa": {
+              "buildTarget": "my-van-buddy-admin:build:qa"
             }
           },
           "defaultConfiguration": "development"

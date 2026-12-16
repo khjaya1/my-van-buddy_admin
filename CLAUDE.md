@@ -10,6 +10,14 @@ The data contract the portal must follow:
 
 **At the start of every session, read [docs/PLAN.md](docs/PLAN.md) and `../my_van_buddy_app/docs/PLAN.md`. Update this project's plan when you finish a task.**
 
+## Environments
+
+| Run | Build | Firebase project |
+|---|---|---|
+| `npm start` | | `myvanbuddy-dev` |
+| `npm run start:qa` | `npm run build:qa` | `myvanbuddy-qa` |
+| `npm run start:prod` | `npm run build` | `pocrealtimemapupdate` |
+
 ## Stack
 
 - Angular with TypeScript (strict), Angular Material.
