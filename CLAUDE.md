@@ -10,11 +10,19 @@ The data contract the portal must follow:
 
 **At the start of every session, read [docs/PLAN.md](docs/PLAN.md) and `../my_van_buddy_app/docs/PLAN.md`. Update this project's plan when you finish a task.**
 
+## Environments
+
+| Run | Build | Firebase project |
+|---|---|---|
+| `npm start` | | `myvanbuddy-dev` |
+| `npm run start:qa` | `npm run build:qa` | `myvanbuddy-qa` |
+| `npm run start:prod` | `npm run build` | `pocrealtimemapupdate` |
+
 ## Stack
 
 - Angular with TypeScript (strict), Angular Material.
 - Google's `firebase` SDK, used directly.
-- Leaflet with OpenStreetMap tiles, with attribution.
+- Google Maps (`@googlemaps/js-api-loader`). The web key is in `src/app/shared/map/maps-key.ts`, which is not in git; copy `maps-key.example.ts`.
 
 ## Workflow
 
@@ -24,6 +32,14 @@ The data contract the portal must follow:
 - Add or update tests for new logic.
 - Do not edit the app project from here. `database.rules.json` and `DATA_MODEL.md` live there and are changed there.
 - Ask before writing to the live database or publishing anything.
+
+## Branches
+
+- `develop`: daily work. Commit here, or on a short feature branch merged into it.
+- `qa`: what is being tested. Changes arrive only by pull request from `develop`.
+- `master`: released. Changes arrive only by pull request from `qa`, after QA passes.
+- Never commit or push straight to `qa` or `master`.
+- A fix found in QA is made on `develop` and raised to `qa` again.
 
 ## Architecture
 

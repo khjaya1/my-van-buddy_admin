@@ -17,9 +17,29 @@ export interface Rider {
   order: number;
   morning: boolean;
   afternoon: boolean;
+  /** Whole rupees. Null on records from before fees were asked. */
+  monthlyFee: number | null;
 }
 
-export type RiderDetails = Pick<Rider, 'name' | 'destinationId' | 'morning' | 'afternoon' | 'home'>;
+export type RiderDetails = Pick<
+  Rider,
+  'name' | 'destinationId' | 'morning' | 'afternoon' | 'home'
+> & {
+  /** Left out to keep a record without a fee as it is. */
+  monthlyFee?: number;
+};
+
+/** The largest fee accepted, as in the database rules. */
+const maxMonthlyFee = 1_000_000;
+
+/** Whole rupees from what was typed, such as `2,500`. Null when it is not one. */
+export function parseFee(input: string): number | null {
+  const typed = input.trim();
+  // A comma anywhere else may be a decimal point, so it is refused
+  if (!/^(\d+|\d{1,3}([ ,]\d{3})+)$/.test(typed)) return null;
+  const fee = Number(typed.replace(/[ ,]/g, ''));
+  return fee <= maxMonthlyFee ? fee : null;
+}
 
 export function parseRiders(value: unknown): Rider[] {
   return records(value)
@@ -35,6 +55,7 @@ export function parseRiders(value: unknown): Rider[] {
         order: typeof record['order'] === 'number' ? record['order'] : 0,
         morning: record['morning'] === true,
         afternoon: record['afternoon'] === true,
+        monthlyFee: typeof record['monthlyFee'] === 'number' ? record['monthlyFee'] : null,
       };
     })
     .sort((a, b) => a.order - b.order);

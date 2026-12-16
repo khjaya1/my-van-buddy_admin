@@ -10,7 +10,8 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { LayerGroup, Map, divIcon, layerGroup, map, marker, tileLayer } from 'leaflet';
+import { importLibrary, setOptions } from '@googlemaps/js-api-loader';
+import { mapsKey } from './maps-key';
 
 export interface Pin {
   lat: number;
@@ -18,15 +19,47 @@ export interface Pin {
   /** Short text on the pin. */
   mark: string;
   title: string;
+  color: string;
 }
 
-/** Sri Lanka, until there is a pin to show. */
-const fallbackCentre: [number, number] = [7.87, 80.77];
+/** The same colours as the app's markers. */
+export const pinColors = {
+  stop: '#673ab7',
+  home: '#ff5252',
+  start: '#3f51b5',
+  moving: '#ef6c00',
+};
 
-/** An OpenStreetMap map that shows pins and reports clicks. */
+/** Sri Lanka, until there is a pin to show. */
+const fallbackCentre = { lat: 7.87, lng: 80.77 };
+const fitZoom = 15;
+/** Google's ID for trying advanced markers. Replace with our own before release. */
+const mapId = 'DEMO_MAP_ID';
+
+interface MapParts {
+  map: google.maps.Map;
+  markerLibrary: google.maps.MarkerLibrary;
+}
+
+let configured = false;
+
+async function loadMaps() {
+  if (!configured) {
+    setOptions({ key: mapsKey, v: 'weekly' });
+    configured = true;
+  }
+  return Promise.all([importLibrary('maps'), importLibrary('marker')]);
+}
+
+/** A Google map that shows pins and reports clicks. */
 @Component({
   selector: 'app-map-picker',
-  template: '<div #host class="map"></div>',
+  template: `
+    @if (problem(); as text) {
+      <p class="error">{{ text }}</p>
+    }
+    <div #host class="map"></div>
+  `,
   styles: `
     .map {
       height: 22rem;
@@ -39,45 +72,99 @@ export class MapPicker {
   readonly pins = input<Pin[]>([]);
   readonly picked = output<{ lat: number; lng: number }>();
 
+  protected readonly problem = signal<string | null>(null);
+
   private readonly host = viewChild.required<ElementRef<HTMLElement>>('host');
-  private readonly ready = signal<{ map: Map; layer: LayerGroup } | null>(null);
+  private readonly ready = signal<MapParts | null>(null);
+  private markers: google.maps.marker.AdvancedMarkerElement[] = [];
   private centred = false;
+  private destroyed = false;
 
   constructor() {
-    const destroyRef = inject(DestroyRef);
-    afterNextRender(() => {
-      const view = map(this.host().nativeElement).setView(fallbackCentre, 7);
-      tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        maxZoom: 19,
-        attribution: '&copy; OpenStreetMap contributors',
-      }).addTo(view);
-      view.on('click', ({ latlng }) => this.picked.emit({ lat: latlng.lat, lng: latlng.lng }));
-      destroyRef.onDestroy(() => view.remove());
-      this.ready.set({ map: view, layer: layerGroup().addTo(view) });
-    });
+    inject(DestroyRef).onDestroy(() => (this.destroyed = true));
+    afterNextRender(() => void this.create());
 
     effect(() => {
       const ready = this.ready();
       const pins = this.pins();
       if (!ready) return;
 
-      ready.layer.clearLayers();
-      for (const pin of pins) {
-        const icon = document.createElement('span');
-        icon.textContent = pin.mark;
-        marker([pin.lat, pin.lng], {
-          title: pin.title,
-          icon: divIcon({ html: icon, className: 'map-pin', iconSize: [28, 28] }),
-        }).addTo(ready.layer);
-      }
+      this.showPins(ready, pins);
       // Only once, so the view does not jump while the user is working
       if (!this.centred && pins.length) {
         this.centred = true;
-        ready.map.fitBounds(
-          pins.map((pin): [number, number] => [pin.lat, pin.lng]),
-          { maxZoom: 15, padding: [30, 30] },
-        );
+        this.fit(ready.map, pins);
       }
+    });
+  }
+
+  private async create(): Promise<void> {
+    if (!mapsKey) {
+      this.problem.set('The map is not set up: the Google Maps key is missing.');
+      return;
+    }
+    try {
+      const [{ Map }, markerLibrary] = await loadMaps();
+      if (this.destroyed) return;
+
+      const map = new Map(this.host().nativeElement, {
+        center: fallbackCentre,
+        zoom: 7,
+        mapId,
+        // A click on a shop or landmark picks the point, like anywhere else
+        clickableIcons: false,
+        streetViewControl: false,
+      });
+      map.addListener('click', ({ latLng }: google.maps.MapMouseEvent) => {
+        if (latLng) this.picked.emit(latLng.toJSON());
+      });
+      this.ready.set({ map, markerLibrary });
+    } catch {
+      this.problem.set('Could not load the map. Check your connection and reload the page.');
+    }
+  }
+
+  private showPins({ map, markerLibrary }: MapParts, pins: Pin[]): void {
+    for (const old of this.markers) old.map = null;
+
+    this.markers = pins.map((pin) => {
+      const marker = new markerLibrary.AdvancedMarkerElement({
+        map,
+        position: { lat: pin.lat, lng: pin.lng },
+        title: pin.title,
+      });
+      marker.append(
+        new markerLibrary.PinElement({
+          background: pin.color,
+          borderColor: '#ffffff',
+          glyphColor: '#ffffff',
+          glyphText: pin.mark,
+        }),
+      );
+      return marker;
+    });
+  }
+
+  private fit(map: google.maps.Map, pins: Pin[]): void {
+    if (pins.length === 1) {
+      map.setCenter(pins[0]);
+      map.setZoom(fitZoom);
+      return;
+    }
+    const lats = pins.map((pin) => pin.lat);
+    const lngs = pins.map((pin) => pin.lng);
+    map.fitBounds(
+      {
+        south: Math.min(...lats),
+        north: Math.max(...lats),
+        west: Math.min(...lngs),
+        east: Math.max(...lngs),
+      },
+      30,
+    );
+    // Places close together would otherwise fill the screen
+    google.maps.event.addListenerOnce(map, 'idle', () => {
+      if ((map.getZoom() ?? 0) > fitZoom) map.setZoom(fitZoom);
     });
   }
 }

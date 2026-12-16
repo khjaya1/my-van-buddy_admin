@@ -8,7 +8,7 @@ import { MatInput } from '@angular/material/input';
 import { MatRadioButton, MatRadioGroup } from '@angular/material/radio';
 import { MatOption, MatSelect } from '@angular/material/select';
 import { catchError, of, switchMap } from 'rxjs';
-import { MapPicker, Pin } from '../../shared/map/map-picker';
+import { MapPicker, Pin, pinColors } from '../../shared/map/map-picker';
 import { AccountError } from '../accounts/account';
 import { AccountsService } from '../accounts/accounts.service';
 import { authErrorMessage } from '../auth/auth-error';
@@ -16,7 +16,7 @@ import { normalizePhone } from '../auth/phone';
 import { Point } from '../vans/destination';
 import { Van } from '../vans/van';
 import { VansService } from '../vans/vans.service';
-import { Rider, RiderDetails, accountText, fullTrips } from './rider';
+import { Rider, RiderDetails, accountText, fullTrips, parseFee } from './rider';
 import { RidersService } from './riders.service';
 
 /** The children and adults who ride a van, in pickup order. */
@@ -74,6 +74,7 @@ export class VanRiders {
     name: new FormControl('', { nonNullable: true }),
     destinationId: new FormControl('', { nonNullable: true }),
     homeLabel: new FormControl('', { nonNullable: true }),
+    fee: new FormControl('', { nonNullable: true }),
     morning: new FormControl(true, { nonNullable: true }),
     afternoon: new FormControl(true, { nonNullable: true }),
   });
@@ -93,8 +94,9 @@ export class VanRiders {
       ...stop,
       mark: 'S',
       title: stop.label,
+      color: pinColors.stop,
     }));
-    if (point) pins.push({ ...point, mark: 'H', title: 'Home' });
+    if (point) pins.push({ ...point, mark: 'H', title: 'Home', color: pinColors.home });
     return pins;
   });
 
@@ -102,7 +104,11 @@ export class VanRiders {
     this.editing.set(rider);
     this.point.set(rider.home);
     this.error.set(null);
-    this.form.patchValue({ ...rider, homeLabel: rider.home?.label ?? '' });
+    this.form.patchValue({
+      ...rider,
+      homeLabel: rider.home?.label ?? '',
+      fee: rider.monthlyFee?.toString() ?? '',
+    });
   }
 
   protected cancel(): void {
@@ -120,6 +126,10 @@ export class VanRiders {
     const phone = normalizePhone(value.phone);
     if (!riders || this.busy()) return;
 
+    const fee = parseFee(value.fee);
+    // An older record may be saved without one
+    const feeNeeded = !editing || editing.monthlyFee !== null || value.fee.trim() !== '';
+
     const full = fullTrips(riders, this.van().maxPassengers, value, editing?.id);
     const problem =
       (!editing &&
@@ -128,6 +138,7 @@ export class VanRiders {
           ? "Enter the passenger's phone number."
           : "Enter the parent's phone number.")) ||
       (!value.name.trim() && "Enter the rider's name.") ||
+      (feeNeeded && fee === null && 'Enter the monthly fee in rupees.') ||
       (!value.destinationId && 'Choose a school or office.') ||
       (!point && "Click the map to place the rider's home.") ||
       (!value.morning && !value.afternoon && 'Choose at least one trip.') ||
@@ -140,6 +151,7 @@ export class VanRiders {
       morning: value.morning,
       afternoon: value.afternoon,
       home: { lat: point.lat, lng: point.lng, label: value.homeLabel.trim() || 'Home' },
+      ...(fee !== null && { monthlyFee: fee }),
     };
     this.busy.set(true);
     this.error.set(null);

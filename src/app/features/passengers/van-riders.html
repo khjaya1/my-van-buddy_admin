@@ -10,6 +10,7 @@
         <th>Name</th>
         <th>School or office</th>
         <th>Trips</th>
+        <th>Fee (Rs)</th>
         <th>Account</th>
         <th></th>
       </tr>
@@ -19,6 +20,7 @@
           <td>{{ row.rider.name }}</td>
           <td>{{ row.school }}</td>
           <td>{{ row.trips }}</td>
+          <td>{{ row.rider.monthlyFee ?? '—' }}</td>
           <td>{{ row.account }}</td>
           <td>
             <button
@@ -89,6 +91,10 @@
     <mat-form-field>
       <mat-label>Passenger's name</mat-label>
       <input matInput formControlName="name" autocomplete="off" />
+    </mat-form-field>
+    <mat-form-field>
+      <mat-label>Monthly fee (Rs)</mat-label>
+      <input matInput inputmode="numeric" formControlName="fee" autocomplete="off" />
     </mat-form-field>
     <mat-form-field>
       <mat-label>School or office</mat-label>

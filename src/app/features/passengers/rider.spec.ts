@@ -3,6 +3,7 @@ import {
   addRiderWrites,
   fullTrips,
   moveRiderWrites,
+  parseFee,
   parseRiders,
   removeRiderWrites,
   seatsText,
@@ -64,5 +65,14 @@ describe('accountText', () => {
 
   it('names the account holder for a child', () => {
     expect(accountText('Test Child', account)).toBe('Test Person, +94710000000');
+  });
+});
+
+describe('parseFee', () => {
+  it('takes whole rupees only', () => {
+    expect(parseFee(' 2,500 ')).toBe(2500);
+    expect(parseFee('0')).toBe(0);
+    const refused = ['', '-1', '2500.50', '2500,00', '12,50', '1000001'];
+    expect(refused.map(parseFee).filter((fee) => fee !== null)).toEqual([]);
   });
 });
