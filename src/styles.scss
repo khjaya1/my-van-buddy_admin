@@ -61,14 +61,6 @@ table {
   color: var(--mat-sys-error);
 }
 
-.map-pin {
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: var(--mat-sys-primary);
-  color: var(--mat-sys-on-primary);
-}
-
 .notice {
   max-width: 32rem;
   padding: 1rem;

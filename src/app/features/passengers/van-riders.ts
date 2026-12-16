@@ -8,7 +8,7 @@ import { MatInput } from '@angular/material/input';
 import { MatRadioButton, MatRadioGroup } from '@angular/material/radio';
 import { MatOption, MatSelect } from '@angular/material/select';
 import { catchError, of, switchMap } from 'rxjs';
-import { MapPicker, Pin } from '../../shared/map/map-picker';
+import { MapPicker, Pin, pinColors } from '../../shared/map/map-picker';
 import { AccountError } from '../accounts/account';
 import { AccountsService } from '../accounts/accounts.service';
 import { authErrorMessage } from '../auth/auth-error';
@@ -94,8 +94,9 @@ export class VanRiders {
       ...stop,
       mark: 'S',
       title: stop.label,
+      color: pinColors.stop,
     }));
-    if (point) pins.push({ ...point, mark: 'H', title: 'Home' });
+    if (point) pins.push({ ...point, mark: 'H', title: 'Home', color: pinColors.home });
     return pins;
   });
 

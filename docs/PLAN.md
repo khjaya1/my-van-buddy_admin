@@ -2,6 +2,11 @@
 
 Last updated: 2026-12-14
 
+## Google Maps (2026-12-16)
+
+- The portal moved from OpenStreetMap to Google Maps, with pins in the app's colours. The key is restricted to `http://localhost:4200/*`.
+- Before publishing: add the hosting address to the key, and replace `DEMO_MAP_ID` with our own map ID.
+
 ## Environments and branches (2026-12-16)
 
 - The portal now has dev, QA and production Firebase projects (see CLAUDE.md). Dev and QA hold a copy of the production accounts and data, and the current rules.

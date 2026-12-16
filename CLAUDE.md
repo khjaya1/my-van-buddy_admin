@@ -22,7 +22,7 @@ The data contract the portal must follow:
 
 - Angular with TypeScript (strict), Angular Material.
 - Google's `firebase` SDK, used directly.
-- Leaflet with OpenStreetMap tiles, with attribution.
+- Google Maps (`@googlemaps/js-api-loader`). The web key is in `src/app/shared/map/maps-key.ts`, which is not in git; copy `maps-key.example.ts`.
 
 ## Workflow
 

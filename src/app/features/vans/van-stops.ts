@@ -6,7 +6,7 @@ import { MatFormField, MatLabel } from '@angular/material/form-field';
 import { MatInput } from '@angular/material/input';
 import { MatOption, MatSelect } from '@angular/material/select';
 import { catchError, of, switchMap } from 'rxjs';
-import { MapPicker, Pin } from '../../shared/map/map-picker';
+import { MapPicker, Pin, pinColors } from '../../shared/map/map-picker';
 import { Destination, DestinationKind, Point, Trip, eveningList } from './destination';
 import { Van } from './van';
 import { VansService } from './vans.service';
@@ -57,10 +57,15 @@ export class VanStops {
     const point = this.point();
     // Numbered in morning order, leaving out the one being moved
     const pins: Pin[] = destinations
-      .map((stop, index) => ({ ...stop, mark: `${index + 1}`, title: stop.label }))
+      .map((stop, index) => ({
+        ...stop,
+        mark: `${index + 1}`,
+        title: stop.label,
+        color: pinColors.stop,
+      }))
       .filter((stop) => stop.id !== editing);
-    if (start) pins.push({ ...start, mark: 'S', title: 'Start point' });
-    if (point) pins.push({ ...point, mark: '+', title: 'New position' });
+    if (start) pins.push({ ...start, mark: 'S', title: 'Start point', color: pinColors.start });
+    if (point) pins.push({ ...point, mark: '+', title: 'New position', color: pinColors.moving });
     return pins;
   });
 
