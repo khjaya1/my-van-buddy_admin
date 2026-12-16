@@ -25,6 +25,14 @@ The data contract the portal must follow:
 - Do not edit the app project from here. `database.rules.json` and `DATA_MODEL.md` live there and are changed there.
 - Ask before writing to the live database or publishing anything.
 
+## Branches
+
+- `develop`: daily work. Commit here, or on a short feature branch merged into it.
+- `qa`: what is being tested. Changes arrive only by pull request from `develop`.
+- `master`: released. Changes arrive only by pull request from `qa`, after QA passes.
+- Never commit or push straight to `qa` or `master`.
+- A fix found in QA is made on `develop` and raised to `qa` again.
+
 ## Architecture
 
 - Feature folders under `src/app/features/`, shared code under `src/app/shared/`.
