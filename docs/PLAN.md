@@ -9,6 +9,7 @@ Last updated: 2026-12-14
 - Drivers and owners can now add passengers in the app too (no portal or rules change). Editing and removing are still done here.
 - Start with `npm start`, then open http://localhost:4200.
 - Full status, next steps and open payment questions are in `../my_van_buddy_app/docs/PLAN.md`.
+- **Monthly fee** (2026-12-14): asked when a passenger is added, in the app and the portal. It records the van fee only; nothing is collected. The rule that checks it was published on 2026-12-14 (the rules before it are in commit `c22f940`). Not tried on a device. Drivers and owners can change a fee under the rules: tighten before step 5.
 
 ## Done
 
@@ -27,6 +28,8 @@ Last updated: 2026-12-14
 3. Payments: fees, record a payment, show who is overdue or held. The hold itself is enforced by the database rules.
 4. Replace or disable a driver.
 5. Van owner views, then publish on Firebase Hosting.
+
+- Code review fix (2026-12-15): the fee box refuses decimals such as `2500,00` instead of reading them as 250000. Committed 2026-12-16.
 
 ## What a van holds
 
