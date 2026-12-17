@@ -22,12 +22,15 @@ export interface Pin {
   color: string;
 }
 
-/** The same colours as the app's markers. */
+/**
+ * The same values as the app's `AppColors`. Google's pin takes a colour value,
+ * not a CSS variable.
+ */
 export const pinColors = {
-  stop: '#673ab7',
-  home: '#ff5252',
-  start: '#3f51b5',
-  moving: '#ef6c00',
+  stop: '#5b2a86',
+  home: '#9a3f00',
+  start: '#0a2a6b',
+  moving: '#0f6b32',
 };
 
 /** Sri Lanka, until there is a pin to show. */
@@ -62,8 +65,10 @@ async function loadMaps() {
   `,
   styles: `
     .map {
-      height: 22rem;
-      max-width: 40rem;
+      height: 26rem;
+      border: var(--app-border) solid var(--app-divider);
+      border-radius: var(--app-radius);
+      overflow: hidden;
       isolation: isolate;
     }
   `,

@@ -30,46 +30,48 @@
       {{ summary().notTravelling }} not travelling.
     </p>
     <button matButton="filled" type="button" (click)="download(list)">Download CSV</button>
-    <table>
-      <tr>
-        <th>Date</th>
-        <th>Van</th>
-        <th>Trip</th>
-        <th>Status</th>
-        <th>Travelled</th>
-        <th>Did not appear</th>
-        <th>Not travelling</th>
-        <th></th>
-      </tr>
-      @for (trip of list; track trip.van + trip.key) {
+    <div class="table-scroll">
+      <table>
         <tr>
-          <td>{{ trip.date }}</td>
-          <td>{{ trip.van }}</td>
-          <td>{{ trip.direction }}</td>
-          <td>{{ trip.outcome }}</td>
-          <td>{{ count(trip.riders, 'travelled') }}</td>
-          <td>{{ count(trip.riders, 'noShow') }}</td>
-          <td>{{ count(trip.riders, 'notTravelling') }}</td>
-          <td>
-            <button matButton type="button" (click)="toggle(trip)">
-              {{ open() === trip.van + trip.key ? 'Hide' : 'Passengers' }}
-            </button>
-          </td>
+          <th>Date</th>
+          <th>Van</th>
+          <th>Trip</th>
+          <th>Status</th>
+          <th>Travelled</th>
+          <th>Did not appear</th>
+          <th>Not travelling</th>
+          <th></th>
         </tr>
-        @if (open() === trip.van + trip.key) {
-          @for (rider of trip.riders; track $index) {
-            <tr class="rider">
-              <td colspan="3">{{ rider.name }}</td>
-              <td colspan="5">{{ statusText(rider.status) }} {{ markTime(rider) }}</td>
-            </tr>
-          } @empty {
-            <tr class="rider">
-              <td colspan="8">No passengers on this trip.</td>
-            </tr>
+        @for (trip of list; track trip.van + trip.key) {
+          <tr>
+            <td>{{ trip.date }}</td>
+            <td>{{ trip.van }}</td>
+            <td>{{ trip.direction }}</td>
+            <td>{{ trip.outcome }}</td>
+            <td>{{ count(trip.riders, 'travelled') }}</td>
+            <td>{{ count(trip.riders, 'noShow') }}</td>
+            <td>{{ count(trip.riders, 'notTravelling') }}</td>
+            <td>
+              <button matButton type="button" (click)="toggle(trip)">
+                {{ open() === trip.van + trip.key ? 'Hide' : 'Passengers' }}
+              </button>
+            </td>
+          </tr>
+          @if (open() === trip.van + trip.key) {
+            @for (rider of trip.riders; track $index) {
+              <tr class="rider">
+                <td colspan="3">{{ rider.name }}</td>
+                <td colspan="5">{{ statusText(rider.status) }} {{ markTime(rider) }}</td>
+              </tr>
+            } @empty {
+              <tr class="rider">
+                <td colspan="8">No passengers on this trip.</td>
+              </tr>
+            }
           }
         }
-      }
-    </table>
+      </table>
+    </div>
   } @else {
     <p>No trips on these dates.</p>
   }

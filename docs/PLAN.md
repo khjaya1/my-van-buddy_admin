@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-17
 
+## Modern UI (2026-12-17)
+
+A bold, deep-blue look, shared with the app: tokens and shared classes in `src/styles.scss`; see the app's `docs/DESIGN.md`. Applied to every page. Only the sign-in page has been looked at in a browser; the pages behind sign-in still need a check by eye.
+
 ## Forgot password (2026-12-17)
 
 - Sign-in has "Forgot password?", which says to contact the transport manager.

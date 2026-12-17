@@ -1,57 +1,61 @@
-<h1>Organisations</h1>
-<p>For operators with several vans. Single van owners do not need one.</p>
+<div class="with-side">
+  <div class="main-column">
+    <h1>Organisations</h1>
+    <p>For operators with several vans. Single van owners do not need one.</p>
 
-@if (orgs() === null) {
-  <p class="error" role="alert">Could not load organisations.</p>
-} @else if (orgs(); as list) {
-  <table>
-    <tr>
-      <th>Name</th>
-      <th>Managers</th>
-      <th></th>
-    </tr>
-    @for (org of list; track org.id) {
-      <tr>
-        <td>{{ org.name }}</td>
-        <td>{{ managers()[org.id] ?? '—' }}</td>
-        <td>
-          <button matButton type="button" (click)="edit(org)">Rename</button>
-          <button matButton type="button" (click)="addManager(org)">Add manager</button>
-        </td>
-      </tr>
-    } @empty {
-      <tr>
-        <td colspan="3">No organisations yet.</td>
-      </tr>
+    @if (orgs() === null) {
+      <p class="error" role="alert">Could not load organisations.</p>
+    } @else if (orgs(); as list) {
+      <table>
+        <tr>
+          <th>Name</th>
+          <th>Managers</th>
+          <th></th>
+        </tr>
+        @for (org of list; track org.id) {
+          <tr>
+            <td>{{ org.name }}</td>
+            <td>{{ managers()[org.id] ?? '—' }}</td>
+            <td>
+              <button matButton type="button" (click)="edit(org)">Rename</button>
+              <button matButton type="button" (click)="addManager(org)">Add manager</button>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="3">No organisations yet.</td>
+          </tr>
+        }
+      </table>
+    } @else {
+      <p>Loading…</p>
     }
-  </table>
-} @else {
-  <p>Loading…</p>
-}
 
-@if (created(); as account) {
-  <p class="notice" role="status">
-    Account created for {{ account.name }}. Phone {{ account.phone }}, temporary password
-    <strong>{{ account.password }}</strong>. Note it now: it is not shown again.
-  </p>
-}
-@if (managerOrg(); as org) {
-  <app-manager-form [org]="org" (created)="managerCreated($event)" />
-  <button matButton type="button" (click)="managerOrg.set(null)">Cancel</button>
-}
+    @if (created(); as account) {
+      <p class="notice" role="status">
+        Account created for {{ account.name }}. Phone {{ account.phone }}, temporary password
+        <strong>{{ account.password }}</strong>. Note it now: it is not shown again.
+      </p>
+    }
+    @if (managerOrg(); as org) {
+      <app-manager-form [org]="org" (created)="managerCreated($event)" />
+      <button matButton type="button" (click)="managerOrg.set(null)">Cancel</button>
+    }
+  </div>
 
-<form class="stack" [formGroup]="form" #directive="ngForm" (ngSubmit)="submit(directive)">
-  <h2>{{ editing() ? 'Rename organisation' : 'Add organisation' }}</h2>
-  <mat-form-field>
-    <mat-label>Name</mat-label>
-    <input matInput formControlName="name" autocomplete="off" />
-    <mat-error>Enter a name</mat-error>
-  </mat-form-field>
-  @if (error(); as message) {
-    <p class="error" role="alert">{{ message }}</p>
-  }
-  <button matButton="filled" type="submit">Save</button>
-  @if (editing()) {
-    <button matButton type="button" (click)="cancel(directive)">Cancel</button>
-  }
-</form>
+  <form class="stack" [formGroup]="form" #directive="ngForm" (ngSubmit)="submit(directive)">
+    <h2>{{ editing() ? 'Rename organisation' : 'Add organisation' }}</h2>
+    <mat-form-field>
+      <mat-label>Name</mat-label>
+      <input matInput formControlName="name" autocomplete="off" />
+      <mat-error>Enter a name</mat-error>
+    </mat-form-field>
+    @if (error(); as message) {
+      <p class="error" role="alert">{{ message }}</p>
+    }
+    <button matButton="filled" type="submit">Save</button>
+    @if (editing()) {
+      <button matButton type="button" (click)="cancel(directive)">Cancel</button>
+    }
+  </form>
+</div>

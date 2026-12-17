@@ -1,14 +1,14 @@
 .filters {
   display: flex;
   flex-wrap: wrap;
-  gap: 1rem;
+  gap: var(--app-gap);
 }
 
 table {
-  margin-top: 1rem;
+  margin-top: var(--app-gap);
 }
 
 .rider td {
-  padding-left: 1rem;
-  background: var(--mat-sys-surface-container-low);
+  padding-left: var(--app-gap-large);
+  background: var(--app-surface);
 }

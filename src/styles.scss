@@ -65,9 +65,18 @@ html {
       text-container-shape: var(--app-gap-small),
     )
   );
+  // Boxed fields: the box is drawn below, so the underline is hidden.
   @include mat.form-field-overrides(
     (
       filled-container-color: var(--app-surface),
+      filled-container-shape: var(--app-radius),
+      filled-active-indicator-color: transparent,
+      filled-hover-active-indicator-color: transparent,
+      filled-focus-active-indicator-color: transparent,
+      filled-error-active-indicator-color: transparent,
+      filled-error-hover-active-indicator-color: transparent,
+      filled-error-focus-active-indicator-color: transparent,
+      filled-disabled-active-indicator-color: transparent,
     )
   );
 }
@@ -163,12 +172,51 @@ table {
   }
 }
 
+// Lists scroll sideways on a narrow screen instead of squeezing.
+.table-scroll {
+  overflow-x: auto;
+  margin-bottom: var(--app-gap);
+}
+
+// Forms side by side, wrapping onto new lines.
+.form-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--app-gap-large);
+  margin: var(--app-gap-large) 0;
+
+  .stack {
+    width: var(--app-side-width);
+    margin: 0;
+  }
+}
+
+app-map-picker {
+  display: block;
+}
+
+.mat-mdc-form-field .mdc-text-field--filled {
+  border: var(--app-border) solid var(--app-outline);
+  border-radius: var(--app-radius);
+
+  &:focus-within {
+    border-color: var(--app-primary);
+  }
+
+  &.mdc-text-field--invalid {
+    border-color: var(--app-danger);
+  }
+}
+
 .error {
   color: var(--mat-sys-error);
 }
 
 .notice {
   max-width: 32rem;
-  padding: 1rem;
-  background: var(--mat-sys-secondary-container);
+  padding: var(--app-gap);
+  border: var(--app-border) solid var(--app-primary);
+  border-radius: var(--app-radius);
+  background: var(--app-primary-tint);
 }

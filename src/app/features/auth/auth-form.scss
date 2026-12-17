@@ -1,11 +1,4 @@
+// The framed box from styles.scss, centred on the page.
 form {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  max-width: 22rem;
-  margin: 2rem auto;
-}
-
-.error {
-  color: var(--mat-sys-error);
+  margin: var(--app-gap-large) auto;
 }

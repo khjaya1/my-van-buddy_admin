@@ -30,54 +30,56 @@
     </p>
   }
 
-  <form class="stack" [formGroup]="form" (ngSubmit)="save()">
-    <h2>Van details</h2>
-    <mat-form-field>
-      <mat-label>Plate number</mat-label>
-      <input matInput formControlName="plate" autocomplete="off" />
-      <mat-error>Enter a plate number</mat-error>
-    </mat-form-field>
-    <mat-form-field>
-      <mat-label>Name</mat-label>
-      <input matInput formControlName="name" autocomplete="off" />
-    </mat-form-field>
-    <mat-form-field>
-      <mat-label>Maximum passengers</mat-label>
-      <input matInput type="number" min="1" max="100" formControlName="maxPassengers" />
-      <mat-error>Enter a whole number from 1 to 100</mat-error>
-    </mat-form-field>
-    @if (message(); as text) {
-      <p role="status">{{ text }}</p>
-    }
-    <button matButton="filled" type="submit">Save</button>
-  </form>
+  <div class="form-row">
+    <form class="stack" [formGroup]="form" (ngSubmit)="save()">
+      <h2>Van details</h2>
+      <mat-form-field>
+        <mat-label>Plate number</mat-label>
+        <input matInput formControlName="plate" autocomplete="off" />
+        <mat-error>Enter a plate number</mat-error>
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>Name</mat-label>
+        <input matInput formControlName="name" autocomplete="off" />
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>Maximum passengers</mat-label>
+        <input matInput type="number" min="1" max="100" formControlName="maxPassengers" />
+        <mat-error>Enter a whole number from 1 to 100</mat-error>
+      </mat-form-field>
+      @if (message(); as text) {
+        <p role="status">{{ text }}</p>
+      }
+      <button matButton="filled" type="submit">Save</button>
+    </form>
 
-  <!--
-    Hidden, not removed: the database lists a new account before the save has
-    finished, and a removed form could not report the password or an error.
-  -->
-  @if (current.orgId; as orgId) {
-    @if (org()?.type === 'independent') {
-      <div [hidden]="!!owner()">
+    <!--
+      Hidden, not removed: the database lists a new account before the save has
+      finished, and a removed form could not report the password or an error.
+    -->
+    @if (current.orgId; as orgId) {
+      @if (org()?.type === 'independent') {
+        <div [hidden]="!!owner()">
+          <app-account-form
+            role="owner"
+            [orgId]="orgId"
+            [vanId]="current.id"
+            [defaultName]="org()?.name ?? ''"
+            [askDrives]="!current.driverUid"
+            (created)="created.set($event)"
+          />
+        </div>
+      }
+      <div [hidden]="!!current.driverUid">
         <app-account-form
-          role="owner"
+          role="driver"
           [orgId]="orgId"
           [vanId]="current.id"
-          [defaultName]="org()?.name ?? ''"
-          [askDrives]="!current.driverUid"
           (created)="created.set($event)"
         />
       </div>
     }
-    <div [hidden]="!!current.driverUid">
-      <app-account-form
-        role="driver"
-        [orgId]="orgId"
-        [vanId]="current.id"
-        (created)="created.set($event)"
-      />
-    </div>
-  }
+  </div>
 
   <app-van-stops [van]="current" />
   <app-van-riders [van]="current" />
