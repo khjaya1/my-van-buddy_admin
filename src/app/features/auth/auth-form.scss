@@ -2,3 +2,21 @@
 form {
   margin: var(--app-gap-large) auto;
 }
+
+.logo {
+  text-align: center;
+  color: var(--app-primary);
+
+  img {
+    width: 70%;
+  }
+
+  p {
+    margin: var(--app-gap-small) 0 0;
+  }
+
+  .name {
+    font-size: 1.75rem;
+    font-weight: 900;
+  }
+}

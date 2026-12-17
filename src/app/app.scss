@@ -5,6 +5,10 @@ main {
 mat-toolbar {
   gap: var(--app-gap-small);
 
+  .mark {
+    height: 60%;
+  }
+
   .brand {
     margin-right: var(--app-gap);
     font-weight: 800;
