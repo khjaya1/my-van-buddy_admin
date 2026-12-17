@@ -12,7 +12,9 @@ describe('VanDetail', () => {
   it('shows the password although the account is listed before the save ends', async () => {
     const accounts$ = new BehaviorSubject<Account[]>([]);
     const create = vi.fn(async (account: NewAccount) => {
-      accounts$.next([{ ...account, uid: 'u', active: true, mustChangePassword: true }]);
+      accounts$.next([
+        { vanId: null, ...account, uid: 'u', active: true, mustChangePassword: true },
+      ]);
       await Promise.resolve();
       return 'temp-password';
     });

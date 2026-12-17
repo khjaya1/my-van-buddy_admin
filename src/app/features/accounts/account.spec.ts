@@ -31,6 +31,13 @@ describe('accounts', () => {
     expect(Object.keys(writes)).toEqual(['users/u', 'phoneIndex/+94771234567']);
   });
 
+  it('gives a manager an organisation and no van', () => {
+    const { name, phone, orgId } = account;
+    const writes = accountWrites({ name, phone, orgId, role: 'manager' }, 'u');
+    expect(Object.keys(writes)).toEqual(['users/u', 'phoneIndex/+94771234567']);
+    expect(writes['users/u']).not.toHaveProperty('vanId');
+  });
+
   it('parses accounts and skips unknown roles', () => {
     const parsed = parseAccounts({ a: { role: 'driver', phone: '+9471' }, b: { role: 'boss' } });
     expect(parsed.map((entry) => [entry.uid, entry.phone])).toEqual([['a', '+9471']]);

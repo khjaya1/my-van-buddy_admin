@@ -3,21 +3,22 @@ import { toObservable } from '@angular/core/rxjs-interop';
 import { CanActivateFn, Router } from '@angular/router';
 import { filter, map, take } from 'rxjs';
 import { AuthService, AuthState } from './auth.service';
+import { UserRole } from './user-profile';
 
 /** Where to send this state instead of `path`, or null to let it in. */
 export function redirectFor(
   state: Exclude<AuthState, { status: 'loading' }>,
   path: string,
-  adminOnly = false,
+  roles?: readonly UserRole[],
 ): string | null {
   const only = (page: string) => (path === page ? null : page);
   if (state.status === 'signedOut') return only('login');
   if (state.profile.mustChangePassword) return only('change-password');
 
-  const isAdmin = state.profile.role === 'admin';
+  const { role } = state.profile;
   if (path === 'login' || path === 'change-password') return '';
-  if (path === '') return isAdmin ? 'vans' : null;
-  return adminOnly && !isAdmin ? '' : null;
+  if (path === '') return role === 'admin' ? 'vans' : role === 'manager' ? 'reports' : null;
+  return roles && !roles.includes(role) ? '' : null;
 }
 
 export const authGuard: CanActivateFn = (route) => {
@@ -26,11 +27,7 @@ export const authGuard: CanActivateFn = (route) => {
     filter((state) => state.status !== 'loading'),
     take(1),
     map((state) => {
-      const target = redirectFor(
-        state,
-        route.routeConfig?.path ?? '',
-        route.data['adminOnly'] === true,
-      );
+      const target = redirectFor(state, route.routeConfig?.path ?? '', route.data['roles']);
       return target === null || router.parseUrl(`/${target}`);
     }),
   );

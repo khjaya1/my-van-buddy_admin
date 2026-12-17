@@ -16,10 +16,12 @@ export class App {
 
   protected readonly title = 'My Van Buddy Admin';
   protected readonly state = this.auth.state;
-  protected readonly isAdmin = computed(() => {
+  private readonly role = computed(() => {
     const state = this.state();
-    return state.status === 'signedIn' && state.profile.role === 'admin';
+    return state.status === 'signedIn' ? state.profile.role : null;
   });
+  protected readonly isAdmin = computed(() => this.role() === 'admin');
+  protected readonly canReport = computed(() => this.isAdmin() || this.role() === 'manager');
 
   constructor() {
     let wasSignedIn = false;

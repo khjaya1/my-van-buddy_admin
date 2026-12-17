@@ -13,33 +13,41 @@ export function parseAccounts(value: unknown): Account[] {
   });
 }
 
-export interface NewAccount {
+export type NewAccount = {
   name: string;
   /** Already normalised. */
   phone: string;
-  role: 'owner' | 'driver';
   orgId: string;
-  vanId: string;
-  /** Whether this person becomes the van's driver. */
-  drives: boolean;
-}
+} & (
+  | {
+      role: 'owner' | 'driver';
+      vanId: string;
+      /** Whether this person becomes the van's driver. */
+      drives: boolean;
+    }
+  /** A manager looks after every van of the organisation. */
+  | { role: 'manager' }
+);
 
 /** The single write that goes with a new sign-in account. */
 export function accountWrites(account: NewAccount, uid: string): Record<string, unknown> {
-  const { name, phone, role, orgId, vanId } = account;
+  const { name, phone, role, orgId } = account;
+  const van = account.role === 'manager' ? {} : { vanId: account.vanId };
   const writes: Record<string, unknown> = {
     [`users/${uid}`]: {
       name,
       phone,
       role,
       orgId,
-      vanId,
+      ...van,
       active: true,
       mustChangePassword: true,
     },
     [`phoneIndex/${phone}`]: uid,
   };
-  if (account.drives) writes[`vans/${vanId}/driverUid`] = uid;
+  if (account.role !== 'manager' && account.drives) {
+    writes[`vans/${account.vanId}/driverUid`] = uid;
+  }
   return writes;
 }
 

@@ -1,0 +1,14 @@
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+table {
+  margin-top: 1rem;
+}
+
+.rider td {
+  padding-left: 1rem;
+  background: var(--mat-sys-surface-container-low);
+}

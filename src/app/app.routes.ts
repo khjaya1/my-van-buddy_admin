@@ -1,7 +1,8 @@
 import { Routes } from '@angular/router';
 import { authGuard } from './features/auth/auth.guard';
 
-const adminOnly = { canActivate: [authGuard], data: { adminOnly: true } };
+const adminOnly = { canActivate: [authGuard], data: { roles: ['admin'] } };
+const reportReaders = { canActivate: [authGuard], data: { roles: ['admin', 'manager'] } };
 
 export const routes: Routes = [
   {
@@ -33,6 +34,11 @@ export const routes: Routes = [
     path: 'organisations',
     ...adminOnly,
     loadComponent: () => import('./features/orgs/org-list').then((m) => m.OrgList),
+  },
+  {
+    path: 'reports',
+    ...reportReaders,
+    loadComponent: () => import('./features/reports/reports').then((m) => m.Reports),
   },
   { path: '**', redirectTo: '' },
 ];

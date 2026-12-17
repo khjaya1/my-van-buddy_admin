@@ -1,6 +1,12 @@
 # My Van Buddy admin portal: plan and status
 
-Last updated: 2026-12-14
+Last updated: 2026-12-17
+
+## Managers and reports (2026-12-17)
+
+- **Add manager** on the Organisations page (admin only). A manager signs in to the portal and sees Reports for their organisation's vans, nothing else yet.
+- **Reports** page: date range and van filter, completed trips and passenger counts, riders per trip, Download CSV. It reads `trips/{vanId}` (see the app's DATA_MODEL.md), so it shows only trips run with the new app build.
+- Build and tests pass. Rules are published to dev only. The full story is in `../my_van_buddy_app/docs/PLAN.md`.
 
 ## Pick up here: test the QA branch (2026-12-16)
 
