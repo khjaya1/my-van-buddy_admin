@@ -1,5 +1,26 @@
 main {
-  padding: 1rem;
+  padding: var(--app-gap-large);
+}
+
+mat-toolbar {
+  gap: var(--app-gap-small);
+
+  .brand {
+    margin-right: var(--app-gap);
+    font-weight: 800;
+  }
+
+  // Links and buttons sit on the deep blue bar
+  a,
+  button {
+    --mat-button-text-label-text-color: var(--app-on-primary);
+    font-weight: 700;
+  }
+
+  a.current {
+    --mat-button-text-label-text-color: var(--app-primary);
+    background: var(--app-on-primary);
+  }
 }
 
 .sign-out {

@@ -5,6 +5,29 @@
 // custom components at https://material.angular.dev/guide/theming
 @use '@angular/material' as mat;
 
+// The design tokens. The app's `lib/shared/theme` uses the same values;
+// see the app's docs/DESIGN.md. Components take colours and sizes from here.
+:root {
+  --app-primary: #0a2a6b;
+  --app-primary-tint: #eef1f7;
+  --app-on-primary: #ffffff;
+  --app-surface: #ffffff;
+  --app-text: #0a0f1a;
+  --app-outline: #4a5366;
+  --app-divider: #c5ccda;
+  --app-success: #0f6b32;
+  --app-warning: #9a3f00;
+  --app-danger: #a30f0f;
+
+  --app-gap-small: 0.5rem;
+  --app-gap: 0.875rem;
+  --app-gap-large: 1.5rem;
+  --app-radius: 0.75rem;
+  --app-border: 2px;
+  --app-control: 3rem;
+  --app-side-width: 20rem;
+}
+
 html {
   height: 100%;
   @include mat.theme(
@@ -15,6 +38,36 @@ html {
       ),
       typography: Roboto,
       density: 0,
+    )
+  );
+  @include mat.theme-overrides(
+    (
+      primary: var(--app-primary),
+      on-primary: var(--app-on-primary),
+      surface: var(--app-surface),
+      on-surface: var(--app-text),
+      outline: var(--app-outline),
+      outline-variant: var(--app-divider),
+      error: var(--app-danger),
+    )
+  );
+  @include mat.toolbar-overrides(
+    (
+      container-background-color: var(--app-primary),
+      container-text-color: var(--app-on-primary),
+    )
+  );
+  @include mat.button-overrides(
+    (
+      filled-container-shape: var(--app-radius),
+      filled-container-height: var(--app-control),
+      outlined-container-shape: var(--app-radius),
+      text-container-shape: var(--app-gap-small),
+    )
+  );
+  @include mat.form-field-overrides(
+    (
+      filled-container-color: var(--app-surface),
     )
   );
 }
@@ -38,22 +91,75 @@ body {
 }
 /* You can add global styles to this file, and also import other style files */
 
+h1 {
+  margin: 0 0 var(--app-gap);
+  font-size: 2.125rem;
+  font-weight: 800;
+}
+
+h2 {
+  margin: 0 0 var(--app-gap-small);
+  font-size: 1.375rem;
+  font-weight: 800;
+}
+
+// A form in its own framed box.
 .stack {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
-  max-width: 22rem;
-  margin: 2rem 0;
+  gap: var(--app-gap-small);
+  box-sizing: border-box;
+  max-width: 24rem;
+  margin: var(--app-gap-large) 0;
+  padding: var(--app-gap-large);
+  border: var(--app-border) solid var(--app-primary);
+  border-radius: var(--app-radius);
 }
 
 table {
+  width: 100%;
   border-collapse: collapse;
+  font-weight: 500;
 
   th,
   td {
     text-align: left;
-    padding: 0.5rem 1.5rem 0.5rem 0;
-    border-bottom: 1px solid var(--mat-sys-outline-variant);
+    padding: var(--app-gap) var(--app-gap-small);
+    border-bottom: var(--app-border) solid var(--app-divider);
+  }
+
+  th {
+    background: var(--app-primary);
+    color: var(--app-on-primary);
+    border-bottom-color: var(--app-primary);
+  }
+
+  tr:nth-child(odd) td {
+    background: var(--app-primary-tint);
+  }
+
+  a {
+    color: var(--app-primary);
+    font-weight: 800;
+  }
+}
+
+// A wide list with its "add" form beside it, stacked on a narrow screen.
+.with-side {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--app-gap-large);
+
+  > .main-column {
+    flex: 1 1 32rem;
+    min-width: 0;
+    overflow-x: auto;
+  }
+
+  > .stack {
+    flex: 0 1 var(--app-side-width);
+    margin: 0;
   }
 }
 

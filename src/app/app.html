@@ -1,12 +1,12 @@
 <mat-toolbar>
-  <span>{{ title }}</span>
+  <span class="brand">{{ title }}</span>
   @if (isAdmin()) {
-    <a matButton routerLink="/vans">Vans</a>
-    <a matButton routerLink="/organisations">Organisations</a>
+    <a matButton routerLink="/vans" routerLinkActive="current">Vans</a>
+    <a matButton routerLink="/organisations" routerLinkActive="current">Organisations</a>
   }
   @if (isStaff()) {
-    <a matButton routerLink="/reports">Reports</a>
-    <a matButton routerLink="/passwords">Passwords</a>
+    <a matButton routerLink="/reports" routerLinkActive="current">Reports</a>
+    <a matButton routerLink="/passwords" routerLinkActive="current">Passwords</a>
   }
   @if (state().status === 'signedIn') {
     <button matButton class="sign-out" type="button" (click)="signOut()">Sign out</button>
