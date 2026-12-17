@@ -23,7 +23,7 @@
             <td>{{ row.trips }}</td>
             <td>{{ row.rider.monthlyFee ?? '—' }}</td>
             <td>{{ row.account }}</td>
-            <td>
+            <td class="actions">
               <button
                 matButton
                 type="button"
@@ -70,7 +70,7 @@
       <app-map-picker [pins]="pins()" (picked)="point.set($event)" />
     </div>
 
-    <form class="stack" [formGroup]="form" (ngSubmit)="save()">
+    <form class="stack form-side" [formGroup]="form" (ngSubmit)="save()">
       @if (!editing()) {
         <mat-radio-group formControlName="who" aria-label="Who is riding">
           <mat-radio-button value="child">A child (parent's account)</mat-radio-button>

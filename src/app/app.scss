@@ -17,8 +17,9 @@ mat-toolbar {
     font-weight: 700;
   }
 
-  a.current {
-    --mat-button-text-label-text-color: var(--app-primary);
+  // Material's toolbar colours its own buttons, so this must be more exact
+  a.current.mat-mdc-button-base {
+    color: var(--app-primary);
     background: var(--app-on-primary);
   }
 }

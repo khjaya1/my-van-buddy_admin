@@ -133,7 +133,7 @@ table {
   th,
   td {
     text-align: left;
-    padding: var(--app-gap) var(--app-gap-small);
+    padding: var(--app-gap-small);
     border-bottom: var(--app-border) solid var(--app-divider);
   }
 
@@ -209,6 +209,81 @@ app-map-picker {
   }
 }
 
+// A white section of a long page, with its title.
+.panel {
+  display: block;
+}
+
+.panel,
+.form-row > .stack,
+.form-row > div > app-account-form > .stack {
+  box-sizing: border-box;
+  border: var(--app-border) solid var(--app-divider);
+  border-radius: var(--app-radius);
+  padding: var(--app-gap-large);
+}
+
+.panel {
+  margin-bottom: var(--app-gap-large);
+
+  // A form inside a section needs no frame of its own
+  .with-side > .stack {
+    border: 0;
+    padding: 0;
+  }
+}
+
+.back {
+  display: inline-block;
+  margin-bottom: var(--app-gap-small);
+  color: var(--app-primary);
+  font-weight: 700;
+}
+
+// Short facts under a page title, as a row of labels.
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--app-gap-small);
+  margin-bottom: var(--app-gap-large);
+
+  span {
+    padding: var(--app-gap-small) var(--app-gap);
+    border-radius: var(--app-radius);
+    background: var(--app-primary-tint);
+    font-weight: 700;
+  }
+}
+
+// Fields on one line, wrapping when there is no room.
+.fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--app-gap);
+
+  > * {
+    flex: 1 1 14rem;
+  }
+}
+
+// Two lists side by side.
+.columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(26rem, 1fr));
+  gap: var(--app-gap-large);
+  margin-top: var(--app-gap);
+}
+
+// The buttons at the end of a table row: close together, never wrapped.
+td.actions {
+  text-align: right;
+  white-space: nowrap;
+
+  button {
+    min-width: 0;
+  }
+}
+
 .error {
   color: var(--mat-sys-error);
 }
@@ -219,4 +294,61 @@ app-map-picker {
   border: var(--app-border) solid var(--app-primary);
   border-radius: var(--app-radius);
   background: var(--app-primary-tint);
+}
+
+// A van's own forms fill the row
+.form-row > .stack.wide {
+  flex: 1 1 100%;
+  max-width: none;
+  margin: 0;
+
+  button {
+    align-self: flex-start;
+    min-width: 10rem;
+  }
+}
+
+// A long form beside a map: two fields to a line
+.with-side > .stack.form-side {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
+  column-gap: var(--app-gap);
+  flex: 1 1 32rem;
+  max-width: 40rem;
+
+  mat-radio-group,
+  .error,
+  .notice,
+  button {
+    grid-column: 1 / -1;
+  }
+}
+
+// "Add driver" and "Add owner": one line of fields, like the details above
+.form-row > div {
+  flex: 1 1 100%;
+
+  app-account-form > .stack {
+    flex-flow: row wrap;
+    align-items: flex-start;
+    gap: 0 var(--app-gap);
+    width: auto;
+    max-width: none;
+    margin: 0;
+
+    h2,
+    .error {
+      flex-basis: 100%;
+    }
+
+    mat-form-field {
+      flex: 1 1 14rem;
+    }
+
+    mat-checkbox,
+    button {
+      margin-top: var(--app-gap-small);
+    }
+  }
 }

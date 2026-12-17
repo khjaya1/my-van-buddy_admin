@@ -65,7 +65,7 @@ async function loadMaps() {
   `,
   styles: `
     .map {
-      height: 26rem;
+      height: 22rem;
       border: var(--app-border) solid var(--app-divider);
       border-radius: var(--app-radius);
       overflow: hidden;

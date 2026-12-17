@@ -1,4 +1,4 @@
-<a routerLink="/vans">← All vans</a>
+<a class="back" routerLink="/vans">← All vans</a>
 
 @if (failed()) {
   <p class="error" role="alert">Could not load this van.</p>
@@ -6,22 +6,25 @@
   <p>Loading…</p>
 } @else if (van(); as current) {
   <h1>{{ current.plate }}</h1>
-  <p>Belongs to: {{ org()?.type === 'independent' ? 'Single owner' : (org()?.name ?? '—') }}</p>
-  @if (owner(); as person) {
-    <p>Owner: {{ person.name }}, {{ person.phone }}</p>
-  }
-  <p>
-    Driver:
-    @if (driver(); as person) {
-      {{ person.name }}, {{ person.phone }}
-    } @else {
-      none yet
+  <div class="facts">
+    <span
+      >Belongs to: {{ org()?.type === 'independent' ? 'Single owner' : (org()?.name ?? '—') }}</span
+    >
+    @if (owner(); as person) {
+      <span>Owner: {{ person.name }}, {{ person.phone }}</span>
     }
-  </p>
-
-  @if (seats(); as text) {
-    <p>{{ text }}</p>
-  }
+    <span>
+      Driver:
+      @if (driver(); as person) {
+        {{ person.name }}, {{ person.phone }}
+      } @else {
+        none yet
+      }
+    </span>
+    @if (seats(); as text) {
+      <span>{{ text }}</span>
+    }
+  </div>
 
   @if (created(); as account) {
     <p class="notice" role="status">
@@ -31,22 +34,24 @@
   }
 
   <div class="form-row">
-    <form class="stack" [formGroup]="form" (ngSubmit)="save()">
+    <form class="stack wide" [formGroup]="form" (ngSubmit)="save()">
       <h2>Van details</h2>
-      <mat-form-field>
-        <mat-label>Plate number</mat-label>
-        <input matInput formControlName="plate" autocomplete="off" />
-        <mat-error>Enter a plate number</mat-error>
-      </mat-form-field>
-      <mat-form-field>
-        <mat-label>Name</mat-label>
-        <input matInput formControlName="name" autocomplete="off" />
-      </mat-form-field>
-      <mat-form-field>
-        <mat-label>Maximum passengers</mat-label>
-        <input matInput type="number" min="1" max="100" formControlName="maxPassengers" />
-        <mat-error>Enter a whole number from 1 to 100</mat-error>
-      </mat-form-field>
+      <div class="fields">
+        <mat-form-field>
+          <mat-label>Plate number</mat-label>
+          <input matInput formControlName="plate" autocomplete="off" />
+          <mat-error>Enter a plate number</mat-error>
+        </mat-form-field>
+        <mat-form-field>
+          <mat-label>Name</mat-label>
+          <input matInput formControlName="name" autocomplete="off" />
+        </mat-form-field>
+        <mat-form-field>
+          <mat-label>Maximum passengers</mat-label>
+          <input matInput type="number" min="1" max="100" formControlName="maxPassengers" />
+          <mat-error>Enter a whole number from 1 to 100</mat-error>
+        </mat-form-field>
+      </div>
       @if (message(); as text) {
         <p role="status">{{ text }}</p>
       }
@@ -81,8 +86,8 @@
     }
   </div>
 
-  <app-van-stops [van]="current" />
-  <app-van-riders [van]="current" />
+  <app-van-stops class="panel" [van]="current" />
+  <app-van-riders class="panel" [van]="current" />
 } @else {
   <p>This van does not exist.</p>
 }
