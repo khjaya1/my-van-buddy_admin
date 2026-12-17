@@ -20,4 +20,20 @@ describe('Login', () => {
     expect(page.textContent).toContain('Enter your password');
     expect(signIn).not.toHaveBeenCalled();
   });
+
+  it('says who to ask about a forgotten password', async () => {
+    TestBed.configureTestingModule({
+      providers: [{ provide: AuthService, useValue: { signIn: vi.fn(), notice: signal(null) } }],
+    });
+    const fixture = TestBed.createComponent(Login);
+    await fixture.whenStable();
+    const page = fixture.nativeElement as HTMLElement;
+
+    [...page.querySelectorAll('button')]
+      .find((button) => button.textContent?.includes('Forgot password?'))
+      ?.click();
+    await fixture.whenStable();
+
+    expect(page.textContent).toContain('Contact your transport manager');
+  });
 });

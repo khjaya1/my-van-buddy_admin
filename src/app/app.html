@@ -4,8 +4,9 @@
     <a matButton routerLink="/vans">Vans</a>
     <a matButton routerLink="/organisations">Organisations</a>
   }
-  @if (canReport()) {
+  @if (isStaff()) {
     <a matButton routerLink="/reports">Reports</a>
+    <a matButton routerLink="/passwords">Passwords</a>
   }
   @if (state().status === 'signedIn') {
     <button matButton class="sign-out" type="button" (click)="signOut()">Sign out</button>

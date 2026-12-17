@@ -14,4 +14,10 @@
     <p class="error" role="alert">{{ message }}</p>
   }
   <button matButton="filled" type="submit" [disabled]="busy()">Sign in</button>
+  <button matButton type="button" (click)="forgot.set(!forgot())">Forgot password?</button>
+  @if (forgot()) {
+    <p class="notice" role="status">
+      Contact your transport manager for a new temporary password. Managers ask an admin.
+    </p>
+  }
 </form>

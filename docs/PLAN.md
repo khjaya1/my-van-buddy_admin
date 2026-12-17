@@ -2,6 +2,12 @@
 
 Last updated: 2026-12-17
 
+## Forgot password (2026-12-17)
+
+- Sign-in has "Forgot password?", which says to contact the transport manager.
+- **Passwords** page: admins reset anyone, managers their organisation's drivers, owners and passengers. It calls `resetPassword` in the app repo's `functions/`, which needs the Blaze plan and `firebase deploy --only functions --project <project>`.
+- Build and tests pass. The function is not published yet.
+
 ## Managers and reports (2026-12-17)
 
 - **Add manager** on the Organisations page (admin only). A manager signs in to the portal and sees Reports for their organisation's vans, nothing else yet.

@@ -21,7 +21,7 @@ export class App {
     return state.status === 'signedIn' ? state.profile.role : null;
   });
   protected readonly isAdmin = computed(() => this.role() === 'admin');
-  protected readonly canReport = computed(() => this.isAdmin() || this.role() === 'manager');
+  protected readonly isStaff = computed(() => this.isAdmin() || this.role() === 'manager');
 
   constructor() {
     let wasSignedIn = false;

@@ -26,6 +26,8 @@ export class Login {
     password: new FormControl('', { nonNullable: true, validators: Validators.required }),
   });
   protected readonly busy = signal(false);
+  /** Whether the help for a forgotten password is showing. */
+  protected readonly forgot = signal(false);
   protected readonly error = signal<string | null>(null);
   protected readonly notice = this.auth.notice;
 
