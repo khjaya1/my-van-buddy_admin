@@ -16,7 +16,7 @@
           <tr>
             <td>{{ org.name }}</td>
             <td>{{ managers()[org.id] ?? '—' }}</td>
-            <td>
+            <td class="actions">
               <button matButton type="button" (click)="edit(org)">Rename</button>
               <button matButton type="button" (click)="addManager(org)">Add manager</button>
             </td>

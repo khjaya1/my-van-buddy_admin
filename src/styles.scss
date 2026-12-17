@@ -103,6 +103,7 @@ body {
 h1 {
   margin: 0 0 var(--app-gap);
   font-size: 2.125rem;
+  line-height: 1.25;
   font-weight: 800;
 }
 
@@ -163,7 +164,6 @@ table {
   > .main-column {
     flex: 1 1 32rem;
     min-width: 0;
-    overflow-x: auto;
   }
 
   > .stack {
@@ -284,6 +284,11 @@ td.actions {
   }
 }
 
+// A search box wide enough for its label.
+.search {
+  width: min(100%, var(--app-side-width));
+}
+
 .error {
   color: var(--mat-sys-error);
 }
@@ -351,4 +356,9 @@ td.actions {
       margin-top: var(--app-gap-small);
     }
   }
+}
+
+// Keeps "Cancel" with the box it closes
+app-manager-form > .stack {
+  margin-bottom: var(--app-gap-small);
 }

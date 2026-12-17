@@ -24,7 +24,7 @@
   <p class="error" role="alert">Could not load the report.</p>
 } @else if (trips(); as list) {
   @if (list.length) {
-    <p>
+    <p class="summary">
       {{ summary().completed }} of {{ summary().trips }} trips completed. Passengers:
       {{ summary().travelled }} travelled, {{ summary().noShow }} did not appear,
       {{ summary().notTravelling }} not travelling.
@@ -51,7 +51,7 @@
             <td>{{ count(trip.riders, 'travelled') }}</td>
             <td>{{ count(trip.riders, 'noShow') }}</td>
             <td>{{ count(trip.riders, 'notTravelling') }}</td>
-            <td>
+            <td class="actions">
               <button matButton type="button" (click)="toggle(trip)">
                 {{ open() === trip.van + trip.key ? 'Hide' : 'Passengers' }}
               </button>

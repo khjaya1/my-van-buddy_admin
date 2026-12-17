@@ -5,30 +5,32 @@
     @if (failed()) {
       <p class="error" role="alert">Could not load the vans.</p>
     } @else if (rows(); as list) {
-      <table>
-        <tr>
-          <th>Plate</th>
-          <th>Name</th>
-          <th>Belongs to</th>
-          <th>Driver</th>
-          <th>Seats</th>
-        </tr>
-        @for (van of list; track van.id) {
+      <div class="table-scroll">
+        <table>
           <tr>
-            <td>
-              <a [routerLink]="['/vans', van.id]">{{ van.plate || 'No plate' }}</a>
-            </td>
-            <td>{{ van.name }}</td>
-            <td>{{ van.belongsTo }}</td>
-            <td>{{ van.driver }}</td>
-            <td>{{ van.seats }}</td>
+            <th>Plate</th>
+            <th>Name</th>
+            <th>Belongs to</th>
+            <th>Driver</th>
+            <th>Seats</th>
           </tr>
-        } @empty {
-          <tr>
-            <td colspan="5">No vans yet.</td>
-          </tr>
-        }
-      </table>
+          @for (van of list; track van.id) {
+            <tr>
+              <td>
+                <a [routerLink]="['/vans', van.id]">{{ van.plate || 'No plate' }}</a>
+              </td>
+              <td>{{ van.name }}</td>
+              <td>{{ van.belongsTo }}</td>
+              <td>{{ van.driver }}</td>
+              <td>{{ van.seats }}</td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="5">No vans yet.</td>
+            </tr>
+          }
+        </table>
+      </div>
     } @else {
       <p>Loading…</p>
     }

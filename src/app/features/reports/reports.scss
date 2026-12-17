@@ -12,3 +12,11 @@ table {
   padding-left: var(--app-gap-large);
   background: var(--app-surface);
 }
+
+.summary {
+  margin: 0 0 var(--app-gap);
+  padding: var(--app-gap) var(--app-gap-large);
+  border-radius: var(--app-radius);
+  background: var(--app-primary-tint);
+  font-weight: 700;
+}
