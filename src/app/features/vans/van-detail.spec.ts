@@ -5,6 +5,7 @@ import { Account, NewAccount } from '../accounts/account';
 import { AccountsService } from '../accounts/accounts.service';
 import { OrgsService } from '../orgs/orgs.service';
 import { RidersService } from '../passengers/riders.service';
+import { PasswordsService } from '../passwords/passwords.service';
 import { VanDetail } from './van-detail';
 import { VansService } from './vans.service';
 
@@ -30,6 +31,7 @@ describe('VanDetail', () => {
     };
     TestBed.configureTestingModule({
       providers: [
+        { provide: PasswordsService, useValue: {} },
         provideRouter([]),
         { provide: VansService, useValue: { vans$: of([van]), riders$: () => of([]) } },
         {

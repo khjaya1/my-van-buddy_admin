@@ -13,6 +13,7 @@ import { AccountError } from '../accounts/account';
 import { AccountsService } from '../accounts/accounts.service';
 import { authErrorMessage } from '../auth/auth-error';
 import { normalizePhone } from '../auth/phone';
+import { PasswordsService } from '../passwords/passwords.service';
 import { Point } from '../vans/destination';
 import { Van } from '../vans/van';
 import { VansService } from '../vans/vans.service';
@@ -42,6 +43,7 @@ export class VanRiders {
 
   private readonly vans = inject(VansService);
   private readonly service = inject(RidersService);
+  private readonly passwords = inject(PasswordsService);
   private readonly accounts = toSignal(
     inject(AccountsService).accounts$.pipe(catchError(() => of(null))),
   );
@@ -86,7 +88,19 @@ export class VanRiders {
   protected readonly busy = signal(false);
   protected readonly error = signal<string | null>(null);
   /** Kept on screen until the page is left: the password is not stored anywhere. */
-  protected readonly created = signal<{ phone: string; password: string } | null>(null);
+  protected readonly created = signal<{
+    phone: string;
+    password: string;
+    reset?: boolean;
+  } | null>(null);
+
+  /** Whether the reset is waiting to be confirmed. */
+  protected readonly askingReset = signal(false);
+  /** The account of the passenger being edited, shared by a parent's children. */
+  protected readonly holder = computed(() => {
+    const uid = this.editing()?.accountUid;
+    return this.accounts()?.find((entry) => entry.uid === uid) ?? null;
+  });
 
   protected readonly pins = computed((): Pin[] => {
     const point = this.point();
@@ -102,6 +116,7 @@ export class VanRiders {
 
   protected edit(rider: Rider): void {
     this.editing.set(rider);
+    this.askingReset.set(false);
     this.point.set(rider.home);
     this.error.set(null);
     this.form.patchValue({
@@ -113,9 +128,29 @@ export class VanRiders {
 
   protected cancel(): void {
     this.editing.set(null);
+    this.askingReset.set(false);
     this.point.set(null);
     this.error.set(null);
     this.form.reset();
+  }
+
+  /** Gives the passenger's account a temporary password. */
+  protected async resetPassword(): Promise<void> {
+    const account = this.holder();
+    if (!account || this.busy()) return;
+
+    this.busy.set(true);
+    this.error.set(null);
+    this.created.set(null);
+    try {
+      const password = await this.passwords.reset(account.uid);
+      this.created.set({ phone: account.phone, password, reset: true });
+    } catch {
+      this.error.set('Could not reset the password.');
+    } finally {
+      this.askingReset.set(false);
+      this.busy.set(false);
+    }
   }
 
   protected async save(): Promise<void> {

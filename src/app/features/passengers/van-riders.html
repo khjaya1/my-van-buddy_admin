@@ -60,13 +60,6 @@
   <p>Loading…</p>
 }
 
-@if (created(); as account) {
-  <p class="notice" role="status">
-    Account created. Phone {{ account.phone }}, temporary password
-    <strong>{{ account.password }}</strong>. Note it now: it is not shown again.
-  </p>
-}
-
 @if (van().destinations.length) {
   <h3>{{ editing() ? 'Edit passenger' : 'Add passenger' }}</h3>
   <p>Click the map to place the home.</p>
@@ -113,10 +106,28 @@
     @if (error(); as message) {
       <p class="error" role="alert">{{ message }}</p>
     }
+    @if (created(); as account) {
+      <p class="notice" role="status">
+        {{ account.reset ? 'Password reset' : 'Account created' }}. Phone {{ account.phone }},
+        temporary password <strong>{{ account.password }}</strong>. Note it now: it is not shown
+        again.
+      </p>
+    }
     <button matButton="filled" type="submit" [disabled]="busy()">
       {{ editing() ? 'Save passenger' : 'Add passenger' }}
     </button>
     @if (editing()) {
+      @if (holder(); as account) {
+        @if (askingReset()) {
+          <button matButton="outlined" type="button" [disabled]="busy()" (click)="resetPassword()">
+            Confirm: new password for {{ account.name }}
+          </button>
+        } @else {
+          <button matButton="outlined" type="button" (click)="askingReset.set(true)">
+            Reset password
+          </button>
+        }
+      }
       <button matButton type="button" (click)="cancel()">Cancel</button>
     }
   </form>
