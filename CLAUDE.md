@@ -31,6 +31,7 @@ The data contract the portal must follow:
 - After every change, run `npm run build` and `npm test`. Fix all warnings before saying you're done.
 - Add or update tests for new logic.
 - Do not edit the app project from here. `database.rules.json` and `DATA_MODEL.md` live there and are changed there.
+- **Keep the portal and the app matched.** When the app gains a feature that staff manage (payments, fees, archive and so on), the portal gets its part on a `feature/portal-<name>` branch, and both `docs/PLAN.md` files say what is done and what is open. Use the same roles, words and rules as the app; the database rules decide access, not the screens.
 - Ask before writing to the live database or publishing anything.
 
 ## Branches
