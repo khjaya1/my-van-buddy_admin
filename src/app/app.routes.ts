@@ -41,6 +41,16 @@ export const routes: Routes = [
     loadComponent: () => import('./features/reports/reports').then((m) => m.Reports),
   },
   {
+    path: 'broadcast',
+    ...adminOnly,
+    loadComponent: () => import('./features/broadcast/broadcast-page').then((m) => m.BroadcastPage),
+  },
+  {
+    path: 'messages',
+    ...staffOnly,
+    loadComponent: () => import('./features/broadcast/messages').then((m) => m.Messages),
+  },
+  {
     path: 'passwords',
     ...staffOnly,
     loadComponent: () => import('./features/passwords/passwords').then((m) => m.Passwords),

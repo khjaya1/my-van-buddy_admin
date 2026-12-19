@@ -1,0 +1,36 @@
+<h1>Messages</h1>
+
+@if (messages() === null) {
+  <p class="error" role="alert">Could not load your messages.</p>
+} @else if (messages(); as list) {
+  @for (message of list; track message.id) {
+    <article class="message" [class.unread]="!message.read">
+      <button
+        matButton
+        type="button"
+        class="head"
+        [attr.aria-expanded]="open() === message.id"
+        (click)="toggle(message)"
+      >
+        <span class="title">{{ message.title }}</span>
+        <span class="meta">
+          {{ typeLabels[message.type] }} · {{ message.at | date: 'd MMM y, h:mm a' }}
+        </span>
+      </button>
+      @if (open() === message.id) {
+        <div class="text">
+          <p>{{ message.body }}</p>
+          @if (message.link; as link) {
+            <p>
+              <a [href]="link" target="_blank" rel="noopener noreferrer">{{ link }}</a>
+            </p>
+          }
+        </div>
+      }
+    </article>
+  } @empty {
+    <p>No messages yet.</p>
+  }
+} @else {
+  <p>Loading…</p>
+}

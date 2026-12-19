@@ -1,0 +1,38 @@
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--app-gap);
+
+  mat-form-field {
+    flex: 1 1 16rem;
+  }
+}
+
+.count {
+  padding-right: var(--app-gap-small);
+  color: var(--app-outline);
+}
+
+.reach {
+  margin: 0;
+  padding: var(--app-gap) var(--app-gap-large);
+  border-radius: var(--app-radius);
+  background: var(--app-primary-tint);
+  font-weight: 700;
+}
+
+.confirm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--app-gap);
+  padding: var(--app-gap-large);
+  border: var(--app-border) solid var(--app-primary);
+  border-radius: var(--app-radius);
+
+  p {
+    flex: 1 1 100%;
+    margin: 0;
+    font-weight: 700;
+  }
+}

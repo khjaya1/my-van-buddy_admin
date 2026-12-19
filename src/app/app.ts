@@ -3,9 +3,10 @@ import { MatButton } from '@angular/material/button';
 import { MatToolbar } from '@angular/material/toolbar';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { AuthService } from './features/auth/auth.service';
+import { InboxBell } from './features/broadcast/inbox-bell';
 
 @Component({
-  imports: [MatButton, MatToolbar, RouterLink, RouterLinkActive, RouterOutlet],
+  imports: [InboxBell, MatButton, MatToolbar, RouterLink, RouterLinkActive, RouterOutlet],
   selector: 'app-root',
   styleUrl: './app.scss',
   templateUrl: './app.html',
@@ -21,6 +22,7 @@ export class App {
     return state.status === 'signedIn' ? state.profile.role : null;
   });
   protected readonly isAdmin = computed(() => this.role() === 'admin');
+  protected readonly isManager = computed(() => this.role() === 'manager');
   protected readonly isStaff = computed(() => this.isAdmin() || this.role() === 'manager');
 
   constructor() {

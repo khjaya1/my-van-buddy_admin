@@ -31,3 +31,12 @@ mat-toolbar {
 .sign-out {
   margin-left: auto;
 }
+
+// The bell sits against the right edge, with Sign out beside it
+app-inbox-bell {
+  margin-left: auto;
+}
+
+app-inbox-bell + .sign-out {
+  margin-left: 0;
+}

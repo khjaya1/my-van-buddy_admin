@@ -4,10 +4,14 @@
   @if (isAdmin()) {
     <a matButton routerLink="/vans" routerLinkActive="current">Vans</a>
     <a matButton routerLink="/organisations" routerLinkActive="current">Organisations</a>
+    <a matButton routerLink="/broadcast" routerLinkActive="current">Broadcast</a>
   }
   @if (isStaff()) {
     <a matButton routerLink="/reports" routerLinkActive="current">Reports</a>
     <a matButton routerLink="/passwords" routerLinkActive="current">Passwords</a>
+  }
+  @if (isManager()) {
+    <app-inbox-bell />
   }
   @if (state().status === 'signedIn') {
     <button matButton class="sign-out" type="button" (click)="signOut()">Sign out</button>

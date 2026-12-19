@@ -1,0 +1,139 @@
+<h1>Broadcast</h1>
+<p>
+  Send a message to drivers, managers or families. It goes into their Messages bell, and each phone
+  also gets an alert, even when the family switched arrival alerts off.
+</p>
+
+<form class="stack" [formGroup]="form" (ngSubmit)="review()">
+  <div class="row">
+    <mat-form-field>
+      <mat-label>Kind of message</mat-label>
+      <mat-select formControlName="type">
+        @for (type of types; track type) {
+          <mat-option [value]="type">{{ typeLabels[type] }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+    <mat-form-field>
+      <mat-label>Who is it for</mat-label>
+      <mat-select formControlName="audience">
+        @for (audience of audiences; track audience) {
+          <mat-option [value]="audience">{{ audienceLabels[audience] }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  <div class="row">
+    <mat-form-field>
+      <mat-label>Organisation</mat-label>
+      <mat-select formControlName="orgId">
+        <mat-option value="">All organisations</mat-option>
+        @for (org of orgs() ?? []; track org.id) {
+          <mat-option [value]="org.id">{{ org.name }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+    <mat-form-field>
+      <mat-label>Van</mat-label>
+      <mat-select formControlName="vanId">
+        <mat-option value="">All vans</mat-option>
+        @for (van of vanChoices(); track van.id) {
+          <mat-option [value]="van.id">{{ van.plate || van.name }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  <mat-form-field>
+    <mat-label>Title</mat-label>
+    <input matInput formControlName="title" [maxlength]="titleMax" autocomplete="off" />
+    <span matSuffix class="count">{{ form.controls.title.value.length }}/{{ titleMax }}</span>
+  </mat-form-field>
+  <mat-form-field>
+    <mat-label>Message</mat-label>
+    <textarea matInput formControlName="body" rows="4" [maxlength]="bodyMax"></textarea>
+    <mat-hint align="end">{{ form.controls.body.value.length }}/{{ bodyMax }}</mat-hint>
+  </mat-form-field>
+  <mat-form-field>
+    <mat-label>Link (optional, https only)</mat-label>
+    <input matInput type="url" formControlName="link" autocomplete="off" />
+  </mat-form-field>
+
+  <p class="reach" role="status">
+    @if (reach() === null) {
+      Counting who this reaches…
+    } @else {
+      This will reach {{ reach() }} {{ reach() === 1 ? 'person' : 'people' }}.
+    }
+  </p>
+
+  @if (error(); as text) {
+    <p class="error" role="alert">{{ text }}</p>
+  }
+  @if (sent()) {
+    <p class="notice" role="status">Sent. It is being delivered now.</p>
+  }
+
+  @if (confirming()) {
+    <div class="confirm" role="alertdialog" aria-label="Confirm sending">
+      <p>
+        Send to {{ reach() }} {{ reach() === 1 ? 'person' : 'people' }} now? It cannot be taken
+        back.
+      </p>
+      <button matButton="filled" type="button" [disabled]="busy()" (click)="send()">
+        {{ busy() ? 'Sending…' : 'Send now' }}
+      </button>
+      <button matButton type="button" [disabled]="busy()" (click)="confirming.set(false)">
+        Cancel
+      </button>
+    </div>
+  } @else {
+    <button matButton="filled" type="submit">Review and send</button>
+  }
+</form>
+
+<h2>Sent</h2>
+@if (history() === null) {
+  <p class="error" role="alert">Could not load the sent messages.</p>
+} @else if (history(); as list) {
+  <div class="table-scroll">
+    <table>
+      <tr>
+        <th>When</th>
+        <th>Kind</th>
+        <th>For</th>
+        <th>Title</th>
+        <th>Reached</th>
+      </tr>
+      @for (item of list; track item.id) {
+        <tr>
+          <td>{{ item.at | date: 'd MMM y, h:mm a' }}</td>
+          <td>{{ typeLabels[item.type] }}</td>
+          <td>
+            {{ audienceLabels[item.audience] }}
+            @if (item.vanId) {
+              · {{ vanName(item.vanId) }}
+            } @else if (item.orgId) {
+              · {{ orgName(item.orgId) }}
+            }
+          </td>
+          <td>{{ item.title }}</td>
+          <td>
+            @if (item.count === null) {
+              Sending…
+            } @else {
+              {{ item.count }} people, {{ item.pushed ?? 0 }} phones
+            }
+          </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="5">Nothing sent yet.</td>
+        </tr>
+      }
+    </table>
+  </div>
+} @else {
+  <p>Loading…</p>
+}
