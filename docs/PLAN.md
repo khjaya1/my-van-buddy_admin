@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-19
 
+## Broadcast and the Messages bell (built on `feature/portal-broadcast`, 2026-12-19)
+
+Matches the app's "Story: admin broadcast". **Admins** get a **Broadcast** page (`/broadcast`): kind (Update, Offer, Notice), who it is for (Vans, Passengers or Both), optional organisation or van, title (60), message (300), optional https link, a live "This will reach N people" count, and a confirmation before sending. Below it the last 30 broadcasts, with people and phones reached. **Managers** get a bell in the toolbar with an unread count, opening **Messages** (`/messages`), where opening a message marks it read; a link is a real https link. Admins never receive broadcasts. Sending is a single write to `broadcasts/{id}`; the app's Cloud Function does the rest, so the rules and functions must be published first (QA not yet). Build clean, 59 tests pass. **Not yet tried in a browser against QA.**
+
 ## Payments: portal views (planned, stage 5, 2026-12-19)
 
 The app side is built and in QA (see `../my_van_buddy_app/docs/PLAN.md`, "owner payments", and the Payments section of its `DATA_MODEL.md`). The rules already let these roles confirm, reject or record cash with `decidedBy` set to themselves, so the portal needs **no rules change**.
