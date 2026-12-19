@@ -1,6 +1,24 @@
 # My Van Buddy admin portal: plan and status
 
-Last updated: 2026-12-17
+Last updated: 2026-12-19
+
+## Payments: portal views (planned, stage 5, 2026-12-19)
+
+The app side is built and in QA (see `../my_van_buddy_app/docs/PLAN.md`, "owner payments", and the Payments section of its `DATA_MODEL.md`). The rules already let these roles confirm, reject or record cash with `decidedBy` set to themselves, so the portal needs **no rules change**.
+
+| Role | In the portal |
+|---|---|
+| Admin (super admin) | Payments for every van; confirm, do not accept (with reason), record cash; set a van's fee day and bank details; later the **Archive** page (retrieve and restore archived slips and trips). Only admins can retrieve archives |
+| Organisation manager | The same payment actions, limited to their organisation's vans (query by `orgId`, as for Reports) |
+| Owner / driver | Do this in the app. They do not sign in to the portal yet; owner portal views come after this stage |
+
+Screens to build:
+1. **Payments** page: month arrows, van filter (admin) or own organisation (manager), expected and collected totals, a row per rider with status; open a row to see the slip image and Confirm, Do not accept (reason) or Record cash. Reads `payments/{vanId}/{month}` and `slips/...`.
+2. **Van page**: fee day (1 to 28), bank name, account name and number, hold-when-unpaid switch (`vans/{vanId}/payInfo`); a fee-day field when a van is created. The portal already sets each rider's monthly fee.
+3. **Overdue and held** list: families past the fee day with unpaid riders; held accounts.
+4. Later: expenses and profit (app stage 6), the Archive page (admin only), owner sign-in.
+
+Same rules as the app: a family never types an amount (it is the rider's fee); a confirmed payment cannot be changed by the family. Open: tighten who can change `monthlyFee` (drivers and owners can today).
 
 ## Modern UI (2026-12-17)
 
@@ -56,7 +74,7 @@ A bold, deep-blue look, shared with the app: tokens and shared classes in `src/s
 
 1. Passengers (admin): built and tried. Then adult passengers: the form asks whether a child or an adult is riding, and the list shows "Self" for an adult. See the app plan's story "adults who ride for themselves".
 2. Organisation managers: accounts, and portal views limited to their organisation's vans, including registering passengers. They can only read by `orgId` query.
-3. Payments: fees, record a payment, show who is overdue or held. The hold itself is enforced by the database rules.
+3. Payments: see "Payments: portal views" at the top. The app side is built; the hold itself is enforced by the database rules.
 4. Replace or disable a driver.
 5. Van owner views, then publish on Firebase Hosting.
 
