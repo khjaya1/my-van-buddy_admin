@@ -8,6 +8,10 @@
     "start:prod": "ng serve --configuration production",
     "build": "ng build",
     "build:qa": "ng build --configuration qa",
+    "build:dev": "ng build --configuration dev",
+    "deploy:dev": "npm run build:dev && firebase deploy --only hosting --project myvanbuddy-dev",
+    "deploy:qa": "npm run build:qa && firebase deploy --only hosting --project myvanbuddy-qa",
+    "deploy:prod": "npm run build && firebase deploy --only hosting --project pocrealtimemapupdate",
     "watch": "ng build --watch --configuration development",
     "test": "ng test"
   },
