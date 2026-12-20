@@ -1,6 +1,18 @@
 # My Van Buddy admin portal: plan and status
 
-Last updated: 2026-12-19
+Last updated: 2026-12-20 (end of day)
+
+## Pick up here (end of 2026-12-20)
+
+**Built and pushed, not yet in `develop`** (matching the app's four; raise each into `develop`): `feature/portal-broadcast`, `feature/portal-dark-theme`, `feature/portal-change-phone`, `feature/portal-hosting`. `feature/portal-payments` was pushed earlier; its "Change decision" action is shelved.
+
+**Hosting:** `dev.myvanbuddy.com` and https://myvanbuddy-dev.web.app serve the dev build (`npm run deploy:dev`, from `feature/portal-hosting`). Next: `qa.myvanbuddy.com`, then `www.myvanbuddy.com` after production setup. Steps and the Maps key and Auth domain checklist are in `docs/HOSTING.md` (on `feature/portal-hosting`).
+
+**To check:** the admin-only pages (Vans, Organisations, Broadcast, payments) in dark mode, with the dev admin login. **Tidy:** add `.firebase/` (the Hosting deploy cache) to `.gitignore`.
+
+## Change phone (built on `feature/portal-change-phone`, 2026-12-20)
+
+Matches the app's "change a phone number and edit a passenger". On **Passwords**, each row has **Change phone** beside Reset password (admin: anyone but themselves; manager: their organisation's drivers, owners and passengers). The server function `changePhone` decides and writes the audit record; the page shows what it said. The person keeps their account and password, is signed out everywhere and signs in with the new number. Build clean, 47 tests pass. Tried in a browser against dev as the dev manager: a number was changed and changed back, and one already in use was refused. The function and rules are on dev only, not QA.
 
 ## Payments: portal views (planned, stage 5, 2026-12-19)
 

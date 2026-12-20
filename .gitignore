@@ -45,3 +45,6 @@ Thumbs.db
 
 # Google Maps web key
 /src/app/shared/map/maps-key.ts
+
+# Firebase Hosting deploy cache
+.firebase/
