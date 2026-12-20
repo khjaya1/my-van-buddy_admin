@@ -17,26 +17,18 @@ mat-toolbar {
   // Links and buttons sit on the deep blue bar
   a,
   button {
-    --mat-button-text-label-text-color: var(--app-on-primary);
+    --mat-button-text-label-text-color: var(--app-on-brand);
     font-weight: 700;
   }
 
   // Material's toolbar colours its own buttons, so this must be more exact
   a.current.mat-mdc-button-base {
-    color: var(--app-primary);
-    background: var(--app-on-primary);
+    color: var(--app-brand);
+    background: var(--app-on-brand);
   }
 }
 
-.sign-out {
+// The theme switch and everything after it sit against the right edge
+.theme {
   margin-left: auto;
-}
-
-// The bell sits against the right edge, with Sign out beside it
-app-inbox-bell {
-  margin-left: auto;
-}
-
-app-inbox-bell + .sign-out {
-  margin-left: 0;
 }

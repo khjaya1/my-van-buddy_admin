@@ -4,6 +4,7 @@ import { MatToolbar } from '@angular/material/toolbar';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { AuthService } from './features/auth/auth.service';
 import { InboxBell } from './features/broadcast/inbox-bell';
+import { ThemeService } from './shared/theme/theme.service';
 
 @Component({
   imports: [InboxBell, MatButton, MatToolbar, RouterLink, RouterLinkActive, RouterOutlet],
@@ -14,6 +15,7 @@ import { InboxBell } from './features/broadcast/inbox-bell';
 export class App {
   private readonly auth = inject(AuthService);
   private readonly router = inject(Router);
+  protected readonly theme = inject(ThemeService);
 
   protected readonly title = 'My Van Buddy Admin';
   protected readonly state = this.auth.state;

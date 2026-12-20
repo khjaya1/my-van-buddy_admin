@@ -10,6 +10,15 @@
     <a matButton routerLink="/reports" routerLinkActive="current">Reports</a>
     <a matButton routerLink="/passwords" routerLinkActive="current">Passwords</a>
   }
+  <button
+    matButton
+    class="theme"
+    type="button"
+    [attr.aria-label]="'Colour theme: ' + theme.label() + '. Press to change.'"
+    (click)="theme.cycle()"
+  >
+    Theme: {{ theme.label() }}
+  </button>
   @if (isManager()) {
     <app-inbox-bell />
   }

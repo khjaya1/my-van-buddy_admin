@@ -17,6 +17,6 @@ describe('App', () => {
     const page = await render({ status: 'signedOut' });
 
     expect(page.querySelector('mat-toolbar')?.textContent).toContain('My Van Buddy Admin');
-    expect(page.querySelector('button')).toBeNull();
+    expect(page.querySelector('button.sign-out')).toBeNull();
   });
 });

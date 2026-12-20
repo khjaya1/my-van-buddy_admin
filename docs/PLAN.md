@@ -1,6 +1,10 @@
 # My Van Buddy admin portal: plan and status
 
-Last updated: 2026-12-19
+Last updated: 2026-12-20
+
+## Dark theme (built on `feature/portal-dark-theme`, 2026-12-20)
+
+Matches the app's "settings and dark theme". A **Theme** button in the toolbar cycles Follow system, Light and Dark; the choice is kept in this browser (localStorage) and set as `html[data-theme]`. The dark `--app-*` tokens in `src/styles.scss` use the app's dark palette; the bar and table headings keep the deep blue (`--app-brand`), the accent turns light blue, and the login logo turns white. Map pins keep fixed colours. Build clean, 65 tests pass. Looked at in a browser: login, Reports, Passwords, Messages in dark; Reports in light. **Not looked at:** the admin-only pages (Vans, Organisations, Broadcast, payments), because the dev admin password is not known to me; check them in both themes.
 
 ## Broadcast and the Messages bell (built on `feature/portal-broadcast`, 2026-12-19)
 
