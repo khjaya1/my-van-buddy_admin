@@ -1,21 +1,23 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { MatButton } from '@angular/material/button';
-import { MatFormField, MatLabel } from '@angular/material/form-field';
+import { MatFormField, MatHint, MatLabel } from '@angular/material/form-field';
 import { MatInput } from '@angular/material/input';
 import { catchError, of, switchMap } from 'rxjs';
 import { Account } from '../accounts/account';
 import { AuthService } from '../auth/auth.service';
-import { findAccounts, resettable } from './password';
+import { normalizePhone } from '../auth/phone';
+import { findAccounts, phoneChangeMessage, resettable } from './password';
 import { PasswordsService } from './passwords.service';
 
 /** The most rows on screen: searching narrows them. */
 const shown = 30;
 
-/** Gives someone who forgot their password a temporary one. */
+/** Gives someone who forgot their password a temporary one, or a new sign-in number. */
 @Component({
-  imports: [MatButton, MatFormField, MatInput, MatLabel],
+  imports: [MatButton, MatFormField, MatHint, MatInput, MatLabel],
   selector: 'app-passwords',
+  styleUrl: './passwords.scss',
   templateUrl: './passwords.html',
 })
 export class Passwords {
@@ -53,14 +55,58 @@ export class Passwords {
   protected readonly error = signal<string | null>(null);
   protected readonly done = signal<{ account: Account; password: string } | null>(null);
 
+  /** The account whose number is being changed, and the number typed so far. */
+  protected readonly changing = signal<string | null>(null);
+  protected readonly newPhone = signal('');
+  protected readonly phoneDone = signal<{ account: Account; phone: string } | null>(null);
+  protected readonly phoneProblem = computed(() => {
+    const text = this.newPhone().trim();
+    if (text === '') return null;
+    return normalizePhone(text) ? null : 'Enter a valid phone number.';
+  });
+  protected readonly canChange = computed(
+    () => this.newPhone().trim() !== '' && normalizePhone(this.newPhone()) !== null,
+  );
+
   protected typed(event: Event): void {
     this.search.set((event.target as HTMLInputElement).value);
   }
 
   protected ask(account: Account): void {
-    this.done.set(null);
-    this.error.set(null);
+    this.clearMessages();
+    this.changing.set(null);
     this.asking.set(account.uid);
+  }
+
+  protected askPhone(account: Account): void {
+    this.clearMessages();
+    this.asking.set(null);
+    this.newPhone.set('');
+    this.changing.set(account.uid);
+  }
+
+  protected typedPhone(event: Event): void {
+    this.newPhone.set((event.target as HTMLInputElement).value);
+  }
+
+  protected async changePhone(account: Account): Promise<void> {
+    const phone = normalizePhone(this.newPhone());
+    if (this.busy() || !phone) return;
+    this.busy.set(true);
+    try {
+      this.phoneDone.set({ account, phone: await this.service.changePhone(account.uid, phone) });
+      this.changing.set(null);
+    } catch (error) {
+      this.error.set(phoneChangeMessage(error));
+    } finally {
+      this.busy.set(false);
+    }
+  }
+
+  private clearMessages(): void {
+    this.done.set(null);
+    this.phoneDone.set(null);
+    this.error.set(null);
   }
 
   protected async reset(account: Account): Promise<void> {

@@ -32,3 +32,12 @@ export function findAccounts(accounts: Account[], search: string): Account[] {
       (digits !== '' && account.phone.replace(/\D/g, '').includes(digits)),
   );
 }
+
+/** What to tell staff when the server refuses a phone change. */
+export function phoneChangeMessage(error: unknown): string {
+  const code = (error as { code?: string } | null)?.code ?? '';
+  if (code.endsWith('already-exists')) return 'That number already has an account.';
+  if (code.endsWith('permission-denied')) return 'You cannot change this number.';
+  if (code.endsWith('invalid-argument')) return 'Enter a valid phone number that is not theirs already.';
+  return 'Could not change the number. Try again.';
+}

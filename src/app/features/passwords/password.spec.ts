@@ -1,5 +1,5 @@
 import { Account } from '../accounts/account';
-import { findAccounts, resettable } from './password';
+import { findAccounts, phoneChangeMessage, resettable } from './password';
 
 const account = (uid: string, role: Account['role'], orgId: string | null = 'a'): Account => ({
   uid,
@@ -37,5 +37,14 @@ describe('password resets', () => {
     expect(findAccounts(everyone, '077 123 4567')).toHaveLength(5);
     expect(findAccounts(everyone, '+94 77-123')).toHaveLength(5);
     expect(findAccounts(everyone, '0719999999')).toEqual([]);
+  });
+});
+
+describe('phone change messages', () => {
+  it('words each refusal the same way for everyone', () => {
+    expect(phoneChangeMessage({ code: 'functions/already-exists' })).toContain('already has an account');
+    expect(phoneChangeMessage({ code: 'functions/permission-denied' })).toContain('cannot change');
+    expect(phoneChangeMessage({ code: 'functions/invalid-argument' })).toContain('valid phone');
+    expect(phoneChangeMessage(new Error('boom'))).toContain('Could not change');
   });
 });

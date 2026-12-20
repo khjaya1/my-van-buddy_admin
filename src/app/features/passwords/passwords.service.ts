@@ -32,4 +32,13 @@ export class PasswordsService {
     );
     return (await call({ uid })).data.password;
   }
+
+  /** Returns the number as the server stored it (`+94…`). */
+  async changePhone(uid: string, phone: string): Promise<string> {
+    const call = httpsCallable<{ uid: string; phone: string }, { phone: string }>(
+      this.functions,
+      'changePhone',
+    );
+    return (await call({ uid, phone })).data.phone;
+  }
 }
